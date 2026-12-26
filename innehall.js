@@ -1,0 +1,142 @@
+// ALLT som brukar ändras på sidan ligger här.
+
+// Studions namn. Byt här, så byts det överallt på sidan (rubrik, sidfot och webbläsarfliken).
+const STUDIO = "Pappa Patrik & Walter Spelar";
+
+// Spelen, i den ordning de visas. Dölj ett spel genom att sätta visa: false.
+//   id:     samma namn som spelets mapp (webb/frost, webb/dose ...)
+//   grupp:  "spela" (i webbläsaren) eller "ladda" (till datorn)
+//   lank:   dit den stora knappen går. Tom lank = knappen är avstängd och visar "På gång"
+//   filmer: en eller flera, "{sprak}" byts mot sv eller en
+//   arton:  besökaren får svara på 18-årsfrågan innan film och bilder visas
+const SPEL = [
+  {
+    id: "frostline", visa: true, grupp: "spela", namn: "Frostline",
+    bild: "bild/frostline.webp", lank: "https://www.frostlinehockey.com",
+    text: {
+      sv: "Ta en hockeyklubb från länsserien till SM-guld, mot andra tränare och på fasta matchtider.",
+      en: "Take a hockey club from the county league to the national title, against other managers and on fixed match days."
+    },
+    fakta: {
+      sv: ["Spelas i webbläsaren, på dator och mobil", "Svenska, engelska, finska och tyska", "Gratis, utan reklam och köp"],
+      en: ["Plays in the browser, on computer and phone", "Swedish, English, Finnish and German", "Free, without ads or purchases"]
+    },
+    filmer: [{ fil: "film/frostline-{sprak}.mp4", omslag: "bild/frostline/mal-{sprak}.webp", namn: { sv: "Trailer för Frostline", en: "Frostline trailer" } }],
+    om: {
+      sv: [
+        ["Börja längst ner", "Välj en klubb i länsserien, en liten ort eller ett storstadslag. Lyckas du växer ryktet, och då hör större klubbar av sig."],
+        ["Bygg laget", "Träning, kedjor, taktik, kontrakt, scouting och akademi. Du ser spelarna som en scout gör, inte som färdiga siffror."],
+        ["Se matchen", "Omgångarna spelas tisdag, torsdag och lördag klockan 19. Följ matchen i 2D medan den spelas, eller läs om den i tidningen efteråt."]
+      ],
+      en: [
+        ["Start at the bottom", "Pick a club in the county league, from a small town or a big city. Do well and your reputation grows, and bigger clubs get in touch."],
+        ["Build the team", "Training, lines, tactics, contracts, scouting and an academy. You see players the way a scout does, not as finished numbers."],
+        ["Watch the game", "Rounds are played on Tuesdays, Thursdays and Saturdays at 7 pm Swedish time. Follow the game live in 2D, or read about it in the paper afterwards."]
+      ]
+    },
+    bilder: [
+      ["bild/frostline/tabell-{sprak}.webp", { sv: "Tabellen i Elitligan", en: "The Elite League table" }],
+      ["bild/frostline/klubb-{sprak}.webp", { sv: "En klubbs lagprofil och taktik", en: "A club’s profile and tactics" }],
+      ["bild/frostline/tidning-{sprak}.webp", { sv: "Tidningen Isbladet", en: "The newspaper Isbladet" }],
+      ["bild/frostline/mal-{sprak}.webp", { sv: "Mål i matchvyn", en: "A goal in the match view" }]
+    ],
+    alt: { sv: "Hockeyrink sedd uppifrån med spelarna som numrerade brickor", en: "Hockey rink from above with the players as numbered discs" }
+  },
+  {
+    id: "frost", visa: true, grupp: "ladda", namn: "FROST",
+    bild: "bild/frost.webp", pixlar: true, lank: "https://cpwestlund.github.io/frost/#ladda",
+    text: {
+      sv: "Strömmen har gått i en stad i Norrland. Håll värmen vid liv och klara vintern.",
+      en: "The power is out in a town in northern Sweden. Keep the heat alive and survive the winter."
+    },
+    fakta: {
+      sv: ["Windows och Mac", "En spelare, eller två över lokalt nätverk", "Svenska och engelska", "Gratis, cirka 135–155 MB att ladda ner"],
+      en: ["Windows and Mac", "One player, or two over a local network", "Swedish and English", "Free, a download of about 135–155 MB"]
+    },
+    varning: {
+      sv: "Windows och Mac kan varna, eftersom spelet inte är signerat. Nedladdningssidan visar hur du gör.",
+      en: "Windows and Mac may warn you, because the game is not signed. The download page shows what to do."
+    },
+    filmer: [{ fil: "film/frost-{sprak}.mp4", omslag: "bild/frost/natten.webp", namn: { sv: "Trailer för FROST", en: "FROST trailer" } }],
+    om: {
+      sv: [
+        ["Håll värmen", "Kaminer, fotogen, ved och filtar för fönstren. Värmen håller dig vid liv, men ljuset syns från gatan och lockar till sig det som är ute i mörkret."],
+        ["Leta i stadens hus", "Lägenheter, källare, butiker och gallerian längs Storgatan. Dra hem det du hittar på sparken innan det blir mörkt."],
+        ["Något växer under snön", "Kring bruket är allt fel. Sprickorna i marken lyser, och zonen kryper närmare för varje dag."]
+      ],
+      en: [
+        ["Keep warm", "Stoves, kerosene, firewood and blankets for the windows. The heat keeps you alive, but the light shows from the street and draws in what is out there in the dark."],
+        ["Search the houses", "Flats, cellars, shops and the mall along the main street. Haul home what you find on your kicksled before dark."],
+        ["Something grows under the snow", "Everything is wrong around the mill. The cracks in the ground glow, and the zone creeps closer every day."]
+      ]
+    },
+    bilder: [
+      ["bild/frost/zonen.webp", { sv: "Vid zonens kant på Hamngatan", en: "At the edge of the zone" }],
+      ["bild/frost/bruket.webp", { sv: "Utanför brukets grind", en: "Outside the gate of the mill" }],
+      ["bild/frost/varmen.webp", { sv: "Framför kaminen", en: "In front of the stove" }],
+      ["bild/frost/verkstaden.webp", { sv: "Robotarna i verkstaden arbetar än", en: "The robots in the workshop are still working" }]
+    ],
+    tack: {
+      sv: [["Inredning", "LimeZu"], ["Karta", "© OpenStreetMaps bidragsgivare"], ["Ljud", "CC0-material från Kenney och OpenGameArt"], ["Musik", "Patrik, med Suno"]],
+      en: [["Furniture", "LimeZu"], ["Map", "© OpenStreetMap contributors"], ["Sounds", "CC0 material from Kenney and OpenGameArt"], ["Music", "Patrik, with Suno"]]
+    },
+    alt: { sv: "Snöig gata på natten i pixelgrafik, en ficklampa lyser upp trottoaren", en: "Snowy street at night in pixel art, a flashlight lighting the pavement" }
+  },
+  {
+    id: "dose", visa: true, grupp: "ladda", namn: "Dose 1 of 1", arton: true,
+    bild: "bild/dose.webp", lank: "",
+    text: {
+      sv: "Du är kroppens immunförsvar, och allt som har tagit sig in ska ut.",
+      en: "You are the body’s immune system, and everything that got in has to get out."
+    },
+    fakta: {
+      sv: ["Windows", "Engelska", "Mycket blod, från 18 år", "Under utveckling"],
+      en: ["Windows", "In English", "Lots of gore, ages 18 and up", "In development"]
+    },
+    filmer: [
+      { fil: "film/dose-trailer.mp4", omslag: "bild/dose/trailer.webp", staende: true, namn: { sv: "Trailer", en: "Trailer" } },
+      { fil: "film/dose-lever.mp4", omslag: "bild/dose/lever.webp", staende: true, namn: { sv: "Levern", en: "The Liver" } }
+    ],
+    om: {
+      sv: [
+        ["Den sista som är kvar", "En flicka är svårt sjuk. I morse var försvaret nio miljoner celler. Nu är det du."],
+        ["Ät och slit isär", "Ät de svaga för att läka. Slit isär de andra för kraft, eller ta deras vapen och använd dem själv."],
+        ["Rakt genom kroppen", "Åk genom njurens rör, täpp till flödet och riv loss det som har slagit rot."]
+      ],
+      en: [
+        ["The last one left", "A girl is badly ill. This morning her defence was nine million cells. Now it is you."],
+        ["Eat and tear apart", "Eat the weak to heal. Tear the others apart for power, or rip off their weapons and use them yourself."],
+        ["Straight through the body", "Ride the tubes of the kidney, plug the flow and tear out what has taken root."]
+      ]
+    },
+    bilder: [
+      ["bild/dose/njure1.webp", { sv: "THE ROOT i njuren", en: "THE ROOT in the kidney" }],
+      ["bild/dose/njure3.webp", { sv: "En av rötterna ska bort", en: "One of the roots has to go" }],
+      ["bild/dose/njure2.webp", { sv: "Flödet i röret", en: "The flow in the tube" }],
+      ["bild/dose/njure4.webp", { sv: "Hjärtat ska ätas", en: "Eating the heart" }]
+    ],
+    alt: { sv: "En rund rosa cell med stora ögon som ler", en: "A round pink cell with big eyes, smiling" }
+  }
+];
+
+// Sidans egna texter.
+const TEXT = {
+  sv: {
+    ingress: "Egna spel, utan reklam. Välj ett och börja.",
+    beskrivning: "Egna spel att spela i webbläsaren eller ladda ner.",
+    spela: "Spela i webbläsaren", ladda: "Ladda ner till datorn",
+    knappSida: "Trailer och mer", knappSpela: "Spela gratis", knappLadda: "Ladda ner", knappSen: "På gång",
+    fraga: "Trailern och bilderna är mycket blodiga och visas bara för dig som har fyllt 18.", svar: "Jag har fyllt 18, visa",
+    bilder: "Bilder", fler: "Fler spel", tack: "Tack till",
+    sprak: "English", sprakKod: "en"
+  },
+  en: {
+    ingress: "Homemade games, without ads. Pick one and start.",
+    beskrivning: "Homemade games to play in the browser or download.",
+    spela: "Play in the browser", ladda: "Download to your computer",
+    knappSida: "Trailer and more", knappSpela: "Play for free", knappLadda: "Download", knappSen: "Coming",
+    fraga: "The trailer and pictures are very gory and only shown if you are 18 or older.", svar: "I am 18 or older, show them",
+    bilder: "Pictures", fler: "More games", tack: "Thanks to",
+    sprak: "Svenska", sprakKod: "sv"
+  }
+};
