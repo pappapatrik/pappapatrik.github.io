@@ -4,6 +4,7 @@
 @font-face{font-family:Smal;src:url(typsnitt/BarlowCondensed-italic-800-latin.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
 @font-face{font-family:Pixel;src:url(typsnitt/pixel.woff) format("woff");font-display:swap}
 @font-face{font-family:Fagocyt;src:url(typsnitt/fagocyt.woff) format("woff");font-display:swap}
+@font-face{font-family:Garamond;src:url(typsnitt/EBGaramond-latin.woff) format("woff");font-weight:400 800;font-display:swap}
 
 /* Studions egna färger. Granmörkt med lampgult, så att spelen får synas. */
 :root{
@@ -75,6 +76,26 @@ a,button{color:inherit;font:inherit}
 :is(.falt.s-dose,.s-dose .oppning) .ram img{object-position:58% 50%}
 :is(.falt.s-dose,.s-dose .oppning,.falt.s-frostline,.s-frostline .oppning) .text{width:min(33%,520px)}
 :is(.falt.s-dose,.s-dose .oppning,.falt.s-frostline,.s-frostline .oppning) :is(h1,h2){white-space:nowrap}
+
+/* Startsidan: spel som är på gång. Bilden bär, texten ligger bredvid de två mindre bilderna. */
+#pagang{padding:0}
+#pagang>h2{padding:clamp(48px,6vw,104px) var(--kant) clamp(22px,2.6vw,42px)}
+.kommer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--bg);color:var(--fg)}
+.k-vantade{--bg:#0a0c11;--fg:#ece5d6;--svag:#a49d8f}
+.k-midnattssol{--bg:#f0dcae;--fg:#241a12;--svag:#5d4a33}
+.kommer .bilder{display:contents}
+.kommer .bilder a{display:block;overflow:hidden}
+.kommer .bilder a:focus-visible{outline-offset:-6px}
+.kommer img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.kommer a:first-child{grid-column:1/-1}
+.kommer a:first-child img{aspect-ratio:21/9}
+.kommer .text{grid-column:1/-1;order:-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:14px clamp(24px,4vw,64px);align-items:end;padding:clamp(32px,4vw,64px) var(--kant)}
+.kommer h3{grid-row:span 2;align-self:start;font-size:clamp(44px,6vw,104px)}
+.k-vantade h3{font-family:Garamond,Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.k-midnattssol h3{font-family:Smal,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(58px,8.4vw,150px);line-height:.86}
+.kommer p{max-width:32em}
+.kommer .lage{font-weight:700;font-size:17px}
+.kommer .tack{grid-column:1/-1;max-width:none;padding:16px var(--kant) 20px;color:var(--svag);font-size:15px}
 
 /* Spelens sidor */
 .topp{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--kant)}
@@ -166,6 +187,9 @@ noscript p{padding:20px}
   .falt .text,.oppning .text,:is(.falt.s-dose,.s-dose .oppning,.falt.s-frostline,.s-frostline .oppning) .text{width:100%;padding:20px var(--kant) 48px;box-sizing:border-box}
   .falt .knapp,#start,#start .knapp{width:100%}
   .start h1{padding-right:0;margin-top:58px}
+  .kommer .text{grid-template-columns:minmax(0,1fr)}
+  .kommer h3{grid-row:auto}
+  .kommer a:first-child img{aspect-ratio:16/9}
   #hem{font-size:17px;text-wrap:balance}
   #tankar p{font-size:19px}
   #bilder,#dagbok article{grid-template-columns:minmax(0,1fr)}

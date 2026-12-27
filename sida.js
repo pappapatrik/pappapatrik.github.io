@@ -32,6 +32,13 @@
         el("a", { className: "knapp", href: s.id + "/", textContent: t.knappSida.replace("{namn}", s.namn) }), ...senast(s)));
   };
 
+  // Spel som är på gång: tre bilder, en kort text och tack till dem som ska nämnas
+  const kommer = (s) => el("article", { className: "kommer k-" + s.id },
+    el("div", { className: "bilder" }, ...s.bilder.map(([fil, text]) => el("a", { href: fil }, el("img", { src: fil, alt: text[sprak], width: 1280, height: 720, loading: "lazy" })))),
+    el("div", { className: "text" }, el("h3", { textContent: s.namn, lang: s.id === "vantade" ? "en" : "sv" }), el("p", { textContent: s.text[sprak] }),
+      el("p", { className: "lage", textContent: TEXT[sprak].ingetDatum })),
+    el("p", { className: "tack", textContent: s.tack[sprak] }));
+
   // Våra egna texter (texter.js). Saknas engelska visas svenskan.
   const texter = (s, del) => ((window.TEXTER || {})[s.id] || {})[del] || [];
   const ord = (x, falt) => (sprak === "en" && x.en && x.en[falt]) || x[falt] || "";
@@ -59,6 +66,10 @@
     $("#namn").textContent = STUDIO;
     $("#ingress").textContent = t.ingress;
     $("#spel").replaceChildren(...spel.filter((s) => s.grupp !== "annat").map(falt));
+    const pagang = PAGANG.filter((s) => s.visa);
+    $("#pagang").hidden = !pagang.length;
+    $("#pagang h2").textContent = t.kommande;
+    $("#pagang div").replaceChildren(...pagang.map(kommer));
     const annat = spel.filter((s) => s.grupp === "annat");
     $("#annat").hidden = !annat.length;
     $("#annat h2").textContent = t.annat;

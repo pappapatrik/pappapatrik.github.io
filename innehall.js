@@ -126,6 +126,40 @@ const SPEL = [
   }
 ];
 
+// Spel som är på gång. De visas längst ner på startsidan med bilder, men har ingen egen sida än.
+// Dölj ett spel genom att sätta visa: false. "tack" är sådant som måste nämnas, ta inte bort det.
+const PAGANG = [
+  {
+    id: "vantade", visa: true, namn: "Someone Was Expecting You",
+    text: {
+      sv: "Telefonen ringer på kontoret och du tar uppdraget motvilligt. I en stuga djupt inne i skogen är bordet dukat för två. Nästan allt går att lyfta upp, vrida på och läsa.",
+      en: "The phone rings in your office, and you take the job against your will. In a cabin deep in the forest, the table is set for two. Almost everything can be picked up, turned over and read."
+    },
+    bilder: [
+      ["bild/pagang/vantade-stugan.webp", { sv: "Sett från förarplatsen: två polisbilar, avspärrning och en man i rock framför en stuga i skogen", en: "Seen from the driver’s seat: two police cars, a cordon and a man in a coat in front of a cabin in the forest" }],
+      ["bild/pagang/vantade-kontoret.webp", { sv: "Ett mörkt kontor med telefon, skrivbordslampa och regn på fönstret", en: "A dark office with a telephone, a desk lamp and rain on the window" }],
+      ["bild/pagang/vantade-gatan.webp", { sv: "En regnig gata på natten med en tobaksaffär och en röd bil", en: "A rainy street at night with a tobacconist and a red car" }]
+    ],
+    tack: { sv: "Bilmodell: wallon (Sketchfab). Ytor och föremål: Poly Haven.", en: "Car model: wallon (Sketchfab). Surfaces and objects: Poly Haven." }
+  },
+  {
+    id: "midnattssol", visa: true, namn: "Midnattssol",
+    text: {
+      sv: "Kör, gå och hamna i bråk i ett Piteå som går att känna igen, hus för hus. En vän är skyldig fel folk pengar, och nu är det ditt problem.",
+      en: "Drive, walk and get into fights in a Piteå you can recognise, house by house. A friend owes money to the wrong people, and now it is your problem."
+    },
+    bilder: [
+      ["bild/pagang/midnattssol-torget.webp", { sv: "En man vid en krockad blå bil på Byxtorget i kvällssol", en: "A man by a crashed blue car in the square in the evening sun" }],
+      ["bild/pagang/midnattssol-bjorkarna.webp", { sv: "En blå bil på en gata kantad av björkar", en: "A blue car on a street lined with birches" }],
+      ["bild/pagang/midnattssol-krogen.webp", { sv: "Tre män utanför krogen Nalles", en: "Three men outside the pub Nalles" }]
+    ],
+    tack: {
+      sv: "Bilmodeller: ”Saab 9-3 Turbo X” av tonielpro520 (Sketchfab, CC BY 4.0, ändrad) och wallon (Sketchfab). Ytor: Poly Haven. Karta: © OpenStreetMaps bidragsgivare.",
+      en: "Car models: “Saab 9-3 Turbo X” by tonielpro520 (Sketchfab, CC BY 4.0, modified) and wallon (Sketchfab). Surfaces: Poly Haven. Map: © OpenStreetMap contributors."
+    }
+  }
+];
+
 // Sidans egna texter.
 const TEXT = {
   sv: {
@@ -133,7 +167,7 @@ const TEXT = {
     beskrivning: "Egna spel att spela i webbläsaren eller ladda ner.",
     spela: "Spela i webbläsaren", ladda: "Ladda ner till datorn",
     knappSida: "Mer om {namn}", "knapp-spela": "Spela gratis", "knapp-ladda": "Ladda ner", "knapp-annat": "Öppna", knappSen: "På gång", pagang: "På gång",
-    annat: "Annat vi gör", om: "Om spelet", tankar: "Så tänkte vi", dagbok: "Dagbok", aldre: "Visa äldre",
+    annat: "Annat vi gör", kommande: "På gång", ingetDatum: "Under utveckling i Unreal Engine. Inget släppdatum än.", om: "Om spelet", tankar: "Så tänkte vi", dagbok: "Dagbok", aldre: "Visa äldre",
     fraga: "Trailern och bilderna är mycket blodiga och visas bara för dig som har fyllt 18.", svar: "Jag har fyllt 18, visa",
     bilder: "Bilder", fler: "Fler spel", tack: "Tack till", film: "Trailer", seFilm: "Se trailern", start: "Till startsidan",
     sprak: "English", sprakKod: "en"
@@ -143,7 +177,7 @@ const TEXT = {
     beskrivning: "Homemade games to play in the browser or download.",
     spela: "Play in the browser", ladda: "Download to your computer",
     knappSida: "More about {namn}", "knapp-spela": "Play for free", "knapp-ladda": "Download", "knapp-annat": "Open", knappSen: "Coming", pagang: "In the works",
-    annat: "Other things we make", om: "About the game", tankar: "What we were thinking", dagbok: "Diary", aldre: "Show older",
+    annat: "Other things we make", kommande: "In the works", ingetDatum: "In development in Unreal Engine. No release date yet.", om: "About the game", tankar: "What we were thinking", dagbok: "Diary", aldre: "Show older",
     fraga: "The trailer and pictures are very gory and only shown if you are 18 or older.", svar: "I am 18 or older, show them",
     bilder: "Pictures", fler: "More games", tack: "Thanks to", film: "Trailer", seFilm: "Watch the trailer", start: "To the front page",
     sprak: "Svenska", sprakKod: "sv"
