@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Den här sidan är byggd för hand, bara för FROST. gor-sidor.py rör den inte. -->
 <html lang="sv">
 <head>
 <meta charset="utf-8">
@@ -11,44 +12,57 @@
 <meta property="og:url" content="https://pappapatrik.github.io/frost/">
 <meta property="og:image" content="https://pappapatrik.github.io/bild/frost/dela.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0d1322">
+<meta name="theme-color" content="#12172a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3a33'/%3E%3Cpath d='M11 8l13 8-13 8z' fill='%23ffcf24'/%3E%3C/svg%3E">
 <link rel="preload" href="../typsnitt/pixel.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../stil.css">
+<link rel="stylesheet" href="frost.css">
 </head>
-<body data-spel="frost" class="spelsida s-frost">
-<header class="oppning">
-  <div id="ram" class="ram"></div>
-  <div class="topp">
-    <a id="hem" href="../"></a>
-    <button id="sprak" type="button"></button>
-  </div>
-  <div class="text">
-    <h1 id="namn"></h1>
-    <p id="ingress"></p>
-    <div id="start"></div>
+<body>
+<div class="topp"><a id="hem" href="../"></a><button id="sprak" type="button"></button></div>
+<header id="start">
+  <canvas id="gata" aria-hidden="true"></canvas>
+  <div id="platser"></div>
+  <div id="vaska"><h2></h2><ol></ol><p id="fynd" aria-live="polite"></p></div>
+  <div class="botten">
+    <div class="text">
+      <h1><img src="../bild/frost/logga.png" width="112" height="39" alt="FROST"></h1>
+      <p id="ingress"></p>
+      <div class="knappar"><a class="knapp ladda" href="https://cpwestlund.github.io/frost/#ladda"></a><a id="sefilm" class="knapp mork" href="#trailer"></a></div>
+    </div>
   </div>
 </header>
-<nav id="delar"></nav>
 <main>
-  <section id="film">
-    <div id="filmer"></div>
-    <div id="fakta"></div>
+  <section id="varmen">
+    <canvas id="rum" aria-hidden="true"></canvas>
+    <div class="text">
+      <h2></h2><p class="om"></p>
+      <dl><dt id="n-varme"></dt><dd><i id="m-varme"></i></dd><dd id="grader"></dd><dt id="n-bransle"></dt><dd><i id="m-bransle"></i></dd><dd id="liter"></dd></dl>
+      <div class="knappar"><button id="fyll" class="knapp" type="button"></button><button id="filt" class="knapp mork" type="button" aria-pressed="false"></button></div>
+    </div>
+    <div class="nere"><figure id="utifran"><canvas width="160" height="100" aria-hidden="true"></canvas><figcaption></figcaption></figure><p id="rune"><b>Rune</b><span aria-live="polite"></span></p></div>
+    <canvas id="isen" aria-hidden="true"></canvas>
   </section>
+  <section id="stan"><div class="fast">
+    <canvas id="karta" aria-hidden="true"></canvas>
+    <span class="skylt" id="s-hem"></span><span class="skylt" id="s-bruk"></span>
+    <p id="datum"><b></b><span></span></p>
+    <div id="kapitel"><div><h2></h2><p></p></div><div><h2></h2><p></p></div><div><h2></h2><p></p></div></div>
+  </div></section>
   <section id="tankar"><h2></h2><div class="lista"></div></section>
-  <section id="om"></section>
-  <section id="galleri"><h2></h2><div id="bilder"></div></section>
-  <section id="dagbok"><h2></h2><div><div class="lista"></div><button id="aldre" type="button" class="knapp"></button></div></section>
-  <section id="fler"><h2></h2><nav id="remsor"></nav></section>
+  <section id="trailer"><h2></h2><div id="film"></div></section>
+  <section id="ladda"><h2></h2><div><ul id="fakta"></ul><div><a class="knapp ladda" href="https://cpwestlund.github.io/frost/#ladda"></a><p id="varning"></p></div></div></section>
+  <section id="galleri"><h2></h2><div></div></section>
+  <section id="dagbok"><h2></h2><div class="lista"></div><button id="aldre" class="knapp mork" type="button"></button></section>
+  <section id="tack"><h2></h2><dl></dl></section>
+  <section id="fler"><h2></h2><nav></nav></section>
 </main>
-<footer>
-  <h2 id="tack"></h2>
-  <dl id="tacklista"></dl>
-  <p id="slut"></p>
-</footer>
-<noscript><p>Sidan behöver JavaScript. <a href="../">Pappa Patrik &amp; Walter Spelar</a>.</p></noscript>
+<footer id="slut"></footer>
+<noscript><p>Sidan behöver JavaScript. <a href="https://cpwestlund.github.io/frost/">Ladda ner FROST</a>.</p></noscript>
 <script src="../innehall.js"></script>
 <script src="../texter.js"></script>
-<script src="../sida.js"></script>
+<script src="gatan.js"></script>
+<script src="varmen.js"></script>
+<script src="stan.js"></script>
+<script src="frost.js"></script>
 </body>
 </html>

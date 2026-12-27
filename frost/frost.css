@@ -1,0 +1,167 @@
+@font-face{font-family:Pixel;src:url(../typsnitt/pixel.woff) format("woff");font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(../typsnitt/Barlow-normal-500-latin.woff2) format("woff2");font-display:swap}
+:root{--natt:#12172a;--djup:#04050a;--ruta:#23262e;--kantlinje:#0c0e13;--sno:#e8eef7;--svag:#a9b7cc;--glod:#e6a04f;--zon:#a67bff;--kant:clamp(20px,4.5vw,90px);--pix:Pixel,ui-monospace,monospace}
+*{box-sizing:border-box}
+html{background:var(--natt);scrollbar-color:#3a4666 var(--natt)}
+body{margin:0;color:var(--sno);font:500 19px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h2,h3{font:400 48px/1 var(--pix);text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+canvas,img{display:block;image-rendering:pixelated}
+:focus-visible{outline:4px solid var(--glod);outline-offset:3px}
+[hidden]{display:none!important}
+.dold{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Rutorna ser ut som spelets egna: mörk platta med tunn kant */
+.topp>*,.skylt,#datum,.leta,#fynd:not(:empty){background:rgb(35 38 46/.94);box-shadow:0 0 0 2px var(--kantlinje),0 0 0 4px rgb(90 98 116/.55)}
+.knapp{display:inline-block;appearance:none;border:0;cursor:pointer;font:400 24px/1 var(--pix);text-decoration:none;color:#1c1206;background:var(--glod);padding:15px 24px 17px;box-shadow:inset 0 -4px 0 #a9662a,inset 0 4px 0 #f6c98c}
+.knapp:hover{background:#f3b568}
+.knapp:active{transform:translateY(2px)}
+.knapp.mork{color:var(--sno);background:#3a4256;box-shadow:inset 0 -4px 0 #262c3b,inset 0 4px 0 #56607a}
+.knapp.mork:hover{background:#4a546d}
+.knappar{display:flex;flex-wrap:wrap;gap:14px}
+.topp{position:absolute;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:24px var(--kant) 0;font:400 24px/1 var(--pix);pointer-events:none}
+.topp>*{pointer-events:auto;padding:9px 14px 11px;text-decoration:none}
+.topp>:hover{background:#3a4256}
+#sprak{appearance:none;border:0;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+
+/* Gatan */
+#start{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#0b0e18;touch-action:pan-y}
+#gata,#platser{position:absolute;left:0;top:0}
+.leta{position:absolute;left:0;top:0;appearance:none;border:0;color:var(--sno);font:400 24px/1 var(--pix);padding:6px 10px 8px 6px;display:flex;gap:8px;align-items:center;white-space:nowrap;cursor:pointer;opacity:0;pointer-events:none}
+.leta.lyst{opacity:1;pointer-events:auto}
+.leta:hover{background:#3a4256}
+.leta kbd{font:inherit;background:var(--sno);color:#14171f;padding:1px 7px 3px}
+@media (hover:none){.leta{padding:12px 14px}.leta kbd{display:none}}
+.botten{position:absolute;z-index:5;inset:auto 0 0;padding:0 var(--kant) clamp(20px,4.4vh,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;pointer-events:none;visibility:hidden}
+.morkt .botten{visibility:visible;animation:tand .7s steps(1) both}
+@keyframes tand{0%,22%,40%{opacity:0}14%,34%{opacity:.7}56%,100%{opacity:1}}
+.botten :is(a,li){pointer-events:auto}
+h1 img{width:336px;height:117px}
+#ingress{font:400 24px/1.25 var(--pix);max-width:36em;margin:14px 0 20px;text-shadow:0 2px 0 #06080f,2px 0 0 #06080f,-2px 0 0 #06080f,0 -2px 0 #06080f}
+#platser{z-index:6}
+#vaska{position:absolute;z-index:5;right:var(--kant);top:92px;display:grid;justify-items:end;gap:10px;visibility:hidden}
+.morkt #vaska{visibility:visible;animation:tand .7s .5s steps(1) both}
+#vaska h2{font-size:24px;color:var(--svag)}
+#vaska ol{display:flex;gap:6px}
+#vaska li{width:56px;height:56px;background:rgb(24 28 40/.88);box-shadow:inset 0 0 0 2px #414a60}
+#vaska li.full{box-shadow:inset 0 0 0 2px var(--glod);background-color:#2c3040}
+#vaska li.full::before{content:"";display:block;width:48px;height:48px;margin:4px;background:url(../bild/frost/saker.png) calc(var(--i)*-48px) 0/288px 48px;image-rendering:pixelated}
+#fynd{font:400 24px/1.15 var(--pix);color:var(--svag);width:max-content;max-width:min(380px,86vw)}
+#fynd:not(:empty){margin-top:8px;padding:9px 14px 12px}
+#fynd b{font-weight:400;color:var(--glod)}
+
+/* Kaminen */
+#varmen{position:relative;min-height:max(100svh,700px);background:#000;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:clamp(24px,4vw,80px);row-gap:26px;padding:56px var(--kant)}
+#rum{--s:5;position:absolute;left:calc(var(--kant) - 8px*var(--s));top:50%;width:calc(320px*var(--s));height:calc(140px*var(--s));margin-top:calc(-70px*var(--s));-webkit-mask:linear-gradient(90deg,#000 48%,transparent 82%);mask:linear-gradient(90deg,#000 48%,transparent 82%)}
+#varmen>.text,.nere{grid-column:2;position:relative;z-index:3}
+.nere{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:22px;align-items:start}
+#varmen :is(h2,.om,dt,dd,#rune,figcaption){text-shadow:0 2px 0 #000,2px 0 0 #000,-2px 0 0 #000,0 -2px 0 #000}
+#varmen h2{color:#ffc98a;margin-bottom:14px}
+#varmen .om{max-width:34em}
+#varmen dl{display:grid;grid-template-columns:max-content minmax(80px,260px) max-content;gap:4px 14px;align-items:center;margin:18px 0;font:400 24px/1 var(--pix)}
+#varmen dd:has(i){height:14px;background:#0a0b0f;box-shadow:0 0 0 2px #454c5c}
+#varmen dd i{display:block;height:100%;background:var(--glod);box-shadow:inset 0 -4px 0 rgb(0 0 0/.25)}
+#m-bransle{background:#c8463c!important}
+#varmen dd:not(:has(i)){min-width:3.6em}
+#varmen.slut #fyll{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{background:#ffd9a3}}
+#rune{font:400 24px/1.2 var(--pix);min-height:6em}
+#rune b{display:block;font-weight:400;color:var(--glod)}
+#utifran canvas{width:320px;height:200px;box-shadow:0 0 0 2px #000,0 0 0 4px #454c5c}
+#utifran figcaption,#galleri figcaption,#tankar figcaption{font:400 24px/1.1 var(--pix);color:var(--svag);margin-top:12px}
+#isen{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+/* Staden */
+#stan{height:560vh}
+.fast{position:sticky;top:0;height:100svh;min-height:480px;overflow:hidden;background:var(--natt)}
+#karta{position:absolute;left:0;top:0}
+.skylt{position:absolute;left:0;top:0;font:400 24px/1 var(--pix);padding:5px 10px 7px;white-space:nowrap}
+#s-hem{color:#ffc98a}#s-bruk{color:#cdb4ff}
+#datum{position:absolute;right:var(--kant);top:24px;padding:12px 18px 14px;text-align:right;font:400 24px/1 var(--pix);min-width:210px}
+#datum b{display:block;font-weight:400;font-size:48px;margin-bottom:6px}
+#datum span{color:var(--glod)}
+#kapitel{position:absolute;left:0;right:0;bottom:0;padding:150px var(--kant) clamp(28px,6vh,64px);background:linear-gradient(transparent,rgb(6 8 18/.9) 62%);display:grid}
+#kapitel>div{grid-area:1/1;align-self:end;visibility:hidden;opacity:0;transition:opacity .35s steps(4),visibility .35s}
+#kapitel>.nu{visibility:visible;opacity:1}
+#kapitel h2{margin-bottom:12px}
+#kapitel p{max-width:33em;font-size:21px;line-height:1.45}
+
+/* Vid kaminen: texten står i samma ljusringar som i spelet */
+#tankar{padding:clamp(80px,13vh,150px) var(--kant);background:radial-gradient(circle at 50% 420px,#4a2c1c 0 300px,#35211b 300px 560px,#241a1d 560px 860px,transparent 860px),linear-gradient(#0a0b14,#12172a)}
+#tankar h2{color:var(--glod);font-size:24px;max-width:704px;margin:0 auto 14px}
+#tankar article{max-width:704px;margin:0 auto}
+#tankar article+article{margin-top:84px}
+#tankar h3{margin-bottom:26px}
+#tankar article>p{margin-bottom:1.05em;font-size:20px;line-height:1.62}
+#tankar figure{margin:38px calc((704px - min(1040px,100vw - 2*var(--kant)))/2)}
+#tankar img,#galleri img{width:100%;height:auto;box-shadow:0 0 0 2px #05060b,0 0 0 4px #4a5470}
+.utkast{display:inline-block;font:400 24px/1 var(--pix);background:#ffe27a;color:#241b00;padding:4px 10px 6px;margin-bottom:14px}
+
+#trailer{padding:clamp(60px,9vh,110px) var(--kant)}
+#trailer h2,#film{max-width:min(1280px,142svh);margin-inline:auto}
+#trailer h2,#galleri h2,#dagbok h2,#ladda h2{margin-bottom:26px}
+#film{box-shadow:0 0 0 2px #05060b,0 0 0 6px #4a5470}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+
+#ladda{padding:clamp(70px,10vh,120px) var(--kant);background:linear-gradient(#12172a,#26304f 60%,#5c6a93)}
+#ladda>*{max-width:1280px;margin-inline:auto}
+#ladda>div{display:grid;grid-template-columns:1.3fr 1fr;gap:36px clamp(32px,6vw,110px);align-items:start}
+#fakta{font:400 24px/1.2 var(--pix);background:rgb(35 38 46/.94);box-shadow:0 0 0 2px var(--kantlinje),0 0 0 4px rgb(130 142 176/.55)}
+#fakta li{padding:13px 18px 16px}
+#fakta li+li{border-top:2px solid #3b4252}
+#ladda .knapp{font-size:48px;padding:20px 40px 26px}
+#varning{margin-top:20px;max-width:28em}
+
+#galleri{padding:clamp(70px,10vh,120px) var(--kant);background:#e4eaf4;color:#1c2338}
+#galleri>*{max-width:1280px;margin-inline:auto}
+#galleri>div{display:grid;grid-template-columns:repeat(6,1fr);gap:44px 28px}
+#galleri figure{grid-column:span 3}
+#galleri figure:nth-child(1):nth-last-child(odd){grid-column:span 6}
+#galleri figcaption{color:#46516c}
+#galleri a{display:block}
+
+#dagbok,#tack,#fler{padding:clamp(56px,8vh,96px) var(--kant) 0}
+#dagbok>*,#tack>*,#fler>*{max-width:1280px;margin-inline:auto}
+#dagbok .lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:44px 36px}
+#dagbok h3{font-size:24px;margin:6px 0 12px}
+#dagbok time{display:block;font:400 24px/1 var(--pix);color:var(--glod)}
+#aldre{margin-top:36px}
+#tack h2,#fler h2{font-size:24px;margin-bottom:20px}
+#tack dl{display:flex;flex-wrap:wrap;gap:18px 56px}
+#tack dt{color:var(--svag);font-size:17px}
+#fler nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px}
+#fler a{text-decoration:none;font-size:22px}
+#fler img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;image-rendering:auto;margin-bottom:12px;box-shadow:0 0 0 2px #05060b,0 0 0 4px #4a5470}
+#fler a:hover img{box-shadow:0 0 0 2px #05060b,0 0 0 4px var(--glod)}
+#slut{padding:60px var(--kant) 40px;color:var(--svag);font-size:17px}
+
+@media (min-width:1700px) and (min-height:900px){#rum{--s:7}h1 img{width:448px;height:156px}#ingress{font-size:36px}}
+@media (max-width:1100px),(max-height:640px){#rum{--s:4}}
+@media (max-width:900px){
+  h2,h3{font-size:36px}
+  .topp{padding:14px var(--kant) 0;gap:12px}
+  .botten{padding-bottom:20px}
+  h1 img{width:224px;height:78px}
+  #ingress{margin:10px 0 14px}
+  #start .knapp{padding:14px 18px 16px}
+  #vaska{justify-items:start;gap:6px;right:auto;left:var(--kant);top:78px}
+  #vaska li{width:40px;height:40px}
+  #vaska li.full::before{width:32px;height:32px;background-size:192px 32px;background-position:calc(var(--i)*-32px) 0}
+  #varmen{display:block;padding:0 var(--kant) 60px;min-height:0}
+  #rum{--s:3;position:relative;left:calc(50% - 72px*var(--s));top:0;margin:0;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 56%);mask:linear-gradient(90deg,#000 45%,transparent 56%)}
+  .nere{grid-template-columns:minmax(0,1fr);margin-top:24px}
+  #utifran canvas{width:100%;height:auto}
+  #rune{order:-1;min-height:3.7em}
+  #datum{top:14px;min-width:0;padding:9px 14px 11px}
+  #datum b{font-size:36px}
+  #kapitel p{font-size:19px}
+  #ladda>div{grid-template-columns:1fr}
+  #galleri>div{display:block}
+  #galleri figure+figure{margin-top:32px}
+  #tankar figure{margin-inline:0}
+}
+@media (max-width:560px){#vaska{top:100px}}
+@media (min-width:600px) and (max-width:900px){#rum{--s:5}}
+@media (prefers-reduced-motion:reduce){.morkt .botten,.morkt #vaska,#varmen.slut #fyll{animation:none}#kapitel>div{transition:none}}
