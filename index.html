@@ -11,27 +11,25 @@
 <meta property="og:url" content="https://pappapatrik.github.io/">
 <meta property="og:image" content="https://pappapatrik.github.io/bild/frostline/dela.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffcf24">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181410'/%3E%3Cpath d='M11 8l13 8-13 8z' fill='%23ffcf24'/%3E%3C/svg%3E">
-<link rel="preload" href="typsnitt/fagocyt.woff" as="font" type="font/woff" crossorigin>
+<meta name="theme-color" content="#1d3a33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3a33'/%3E%3Cpath d='M11 8l13 8-13 8z' fill='%23ffcf24'/%3E%3C/svg%3E">
+<link rel="preload" href="typsnitt/Barlow-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
 <header class="start">
-  <div class="rad">
-    <h1 id="namn"></h1>
-    <button id="sprak" type="button"></button>
-  </div>
+  <button id="sprak" type="button"></button>
+  <h1 id="namn"></h1>
   <p id="ingress"></p>
-  <nav id="remsor" class="remsor"></nav>
 </header>
 <main>
-  <section id="grupp-spela"><h2></h2><div class="kort"></div></section>
-  <section id="grupp-ladda"><h2></h2><div class="kort"></div></section>
+  <div id="spel"></div>
+  <section id="annat" hidden><h2></h2><div id="annatlista"></div></section>
 </main>
 <footer><p id="slut"></p></footer>
 <noscript><p>Sidan behöver JavaScript. <a href="https://www.frostlinehockey.com">Frostline</a>, <a href="https://cpwestlund.github.io/frost/">FROST</a>.</p></noscript>
 <script src="innehall.js"></script>
+<script src="texter.js"></script>
 <script src="sida.js"></script>
 </body>
 </html>

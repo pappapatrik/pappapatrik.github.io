@@ -5,14 +5,17 @@ const STUDIO = "Pappa Patrik & Walter Spelar";
 
 // Spelen, i den ordning de visas. Dölj ett spel genom att sätta visa: false.
 //   id:     samma namn som spelets mapp (webb/frost, webb/dose ...)
-//   grupp:  "spela" (i webbläsaren) eller "ladda" (till datorn)
+//   grupp:  "spela" (i webbläsaren), "ladda" (till datorn) eller "annat" (sådant som inte är spel, hamnar längst ner)
 //   lank:   dit den stora knappen går. Tom lank = knappen är avstängd och visar "På gång"
+//   bild:   den stora bilden överst på spelets sida och på startsidan
+//   logga:  spelets egen logotyp som bild (annars skrivs namnet ut)
+//   mellan: bilder som läggs in i "Så tänkte vi", efter det första stycket där ordet förekommer
 //   filmer: en eller flera, "{sprak}" byts mot sv eller en
 //   arton:  besökaren får svara på 18-årsfrågan innan film och bilder visas
 const SPEL = [
   {
     id: "frostline", visa: true, grupp: "spela", namn: "Frostline",
-    bild: "bild/frostline.webp", lank: "https://www.frostlinehockey.com",
+    bild: "bild/frostline/isen.webp", lank: "https://www.frostlinehockey.com",
     text: {
       sv: "Ta en hockeyklubb från länsserien till SM-guld, mot andra tränare och på fasta matchtider.",
       en: "Take a hockey club from the county league to the national title, against other managers and on fixed match days."
@@ -21,7 +24,7 @@ const SPEL = [
       sv: ["Spelas i webbläsaren, på dator och mobil", "Svenska, engelska, finska och tyska", "Gratis, utan reklam och köp"],
       en: ["Plays in the browser, on computer and phone", "Swedish, English, Finnish and German", "Free, without ads or purchases"]
     },
-    filmer: [{ fil: "film/frostline-{sprak}.mp4", omslag: "bild/frostline/mal-{sprak}.webp", namn: { sv: "Trailer för Frostline", en: "Frostline trailer" } }],
+    filmer: [{ fil: "film/frostline-{sprak}.mp4", omslag: "bild/frostline/trailer-{sprak}.webp", namn: { sv: "Trailer för Frostline", en: "Frostline trailer" } }],
     om: {
       sv: [
         ["Börja längst ner", "Välj en klubb i länsserien, en liten ort eller ett storstadslag. Lyckas du växer ryktet, och då hör större klubbar av sig."],
@@ -40,11 +43,11 @@ const SPEL = [
       ["bild/frostline/tidning-{sprak}.webp", { sv: "Tidningen Isbladet", en: "The newspaper Isbladet" }],
       ["bild/frostline/mal-{sprak}.webp", { sv: "Mål i matchvyn", en: "A goal in the match view" }]
     ],
-    alt: { sv: "Hockeyrink sedd uppifrån med spelarna som numrerade brickor", en: "Hockey rink from above with the players as numbered discs" }
+    alt: { sv: "Isen sedd uppifrån med spelarna som numrerade brickor", en: "The ice from above with the players as numbered discs" }
   },
   {
     id: "frost", visa: true, grupp: "ladda", namn: "FROST",
-    bild: "bild/frost.webp", pixlar: true, lank: "https://cpwestlund.github.io/frost/#ladda",
+    bild: "bild/frost.webp", logga: "bild/frost/logga.png", pixlar: true, lank: "https://cpwestlund.github.io/frost/#ladda",
     text: {
       sv: "Strömmen har gått i en stad i Norrland. Håll värmen vid liv och klara vintern.",
       en: "The power is out in a town in northern Sweden. Keep the heat alive and survive the winter."
@@ -57,7 +60,7 @@ const SPEL = [
       sv: "Windows och Mac kan varna, eftersom spelet inte är signerat. Nedladdningssidan visar hur du gör.",
       en: "Windows and Mac may warn you, because the game is not signed. The download page shows what to do."
     },
-    filmer: [{ fil: "film/frost-{sprak}.mp4", omslag: "bild/frost/natten.webp", namn: { sv: "Trailer för FROST", en: "FROST trailer" } }],
+    filmer: [{ fil: "film/frost-{sprak}.mp4", omslag: "bild/frost/trailer.webp", namn: { sv: "Trailer för FROST", en: "FROST trailer" } }],
     om: {
       sv: [
         ["Håll värmen", "Kaminer, fotogen, ved och filtar för fönstren. Värmen håller dig vid liv, men ljuset syns från gatan och lockar till sig det som är ute i mörkret."],
@@ -75,6 +78,10 @@ const SPEL = [
       ["bild/frost/bruket.webp", { sv: "Utanför brukets grind", en: "Outside the gate of the mill" }],
       ["bild/frost/varmen.webp", { sv: "Framför kaminen", en: "In front of the stove" }],
       ["bild/frost/verkstaden.webp", { sv: "Robotarna i verkstaden arbetar än", en: "The robots in the workshop are still working" }]
+    ],
+    mellan: [
+      ["prototyp", "bild/frost/koket.webp", { sv: "I köket", en: "In the kitchen" }],
+      ["zon", "bild/frost/zonen.webp", { sv: "Vid zonens kant på Hamngatan", en: "At the edge of the zone" }]
     ],
     tack: {
       sv: [["Inredning", "LimeZu"], ["Karta", "© OpenStreetMaps bidragsgivare"], ["Ljud", "CC0-material från Kenney och OpenGameArt"], ["Musik", "Patrik, med Suno"]],
@@ -99,12 +106,12 @@ const SPEL = [
     ],
     om: {
       sv: [
-        ["Den sista som är kvar", "En flicka är svårt sjuk. I morse var försvaret nio miljoner celler. Nu är det du."],
+        ["Den sista som är kvar", "En mamma är svårt sjuk. I morse var försvaret nio miljoner celler. Nu är det du."],
         ["Ät och slit isär", "Ät de svaga för att läka. Slit isär de andra för kraft, eller ta deras vapen och använd dem själv."],
         ["Rakt genom kroppen", "Åk genom njurens rör, täpp till flödet och riv loss det som har slagit rot."]
       ],
       en: [
-        ["The last one left", "A girl is badly ill. This morning her defence was nine million cells. Now it is you."],
+        ["The last one left", "A mother is badly ill. This morning her defence was nine million cells. Now it is you."],
         ["Eat and tear apart", "Eat the weak to heal. Tear the others apart for power, or rip off their weapons and use them yourself."],
         ["Straight through the body", "Ride the tubes of the kidney, plug the flow and tear out what has taken root."]
       ]
@@ -122,21 +129,23 @@ const SPEL = [
 // Sidans egna texter.
 const TEXT = {
   sv: {
-    ingress: "Egna spel, utan reklam. Välj ett och börja.",
+    ingress: "Vi är en far och en son som gör egna spel. Ingen reklam.",
     beskrivning: "Egna spel att spela i webbläsaren eller ladda ner.",
     spela: "Spela i webbläsaren", ladda: "Ladda ner till datorn",
-    knappSida: "Trailer och mer", knappSpela: "Spela gratis", knappLadda: "Ladda ner", knappSen: "På gång",
+    knappSida: "Mer om {namn}", "knapp-spela": "Spela gratis", "knapp-ladda": "Ladda ner", "knapp-annat": "Öppna", knappSen: "På gång", pagang: "På gång",
+    annat: "Annat vi gör", om: "Om spelet", tankar: "Så tänkte vi", dagbok: "Dagbok", aldre: "Visa äldre",
     fraga: "Trailern och bilderna är mycket blodiga och visas bara för dig som har fyllt 18.", svar: "Jag har fyllt 18, visa",
-    bilder: "Bilder", fler: "Fler spel", tack: "Tack till",
+    bilder: "Bilder", fler: "Fler spel", tack: "Tack till", film: "Trailer", seFilm: "Se trailern", start: "Till startsidan",
     sprak: "English", sprakKod: "en"
   },
   en: {
-    ingress: "Homemade games, without ads. Pick one and start.",
+    ingress: "We are a father and son who make our own games. No ads.",
     beskrivning: "Homemade games to play in the browser or download.",
     spela: "Play in the browser", ladda: "Download to your computer",
-    knappSida: "Trailer and more", knappSpela: "Play for free", knappLadda: "Download", knappSen: "Coming",
+    knappSida: "More about {namn}", "knapp-spela": "Play for free", "knapp-ladda": "Download", "knapp-annat": "Open", knappSen: "Coming", pagang: "In the works",
+    annat: "Other things we make", om: "About the game", tankar: "What we were thinking", dagbok: "Diary", aldre: "Show older",
     fraga: "The trailer and pictures are very gory and only shown if you are 18 or older.", svar: "I am 18 or older, show them",
-    bilder: "Pictures", fler: "More games", tack: "Thanks to",
+    bilder: "Pictures", fler: "More games", tack: "Thanks to", film: "Trailer", seFilm: "Watch the trailer", start: "To the front page",
     sprak: "Svenska", sprakKod: "sv"
   }
 };
