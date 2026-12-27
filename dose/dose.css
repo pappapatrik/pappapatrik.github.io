@@ -1,0 +1,211 @@
+@font-face{font-family:Fagocyt;src:url(../typsnitt/fagocyt.woff) format("woff");font-display:swap}
+@font-face{font-family:Fagocyttext;src:url(../typsnitt/fagocyttext.woff) format("woff");font-display:swap}
+:root{--mork:#0a0102;--fg:#ffe9e2;--svag:#dba79f;--ben:#d9cbbb;--rod:#c3121a;--kant:clamp(20px,5vw,110px);--rub:Fagocyt,"Arial Black",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--mork);scrollbar-color:#6d1016 var(--mork)}
+body{margin:0;color:var(--fg);font:400 19px/1.55 Fagocyttext,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h2,h3,b{font-family:var(--rub);font-weight:400}
+h2{font-size:clamp(38px,4.6vw,92px);line-height:1.02;text-wrap:balance}
+img{display:block;max-width:100%}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:4px solid #fff;outline-offset:4px;border-radius:8px}
+[hidden]{display:none!important}
+.dold{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#blod{position:fixed;inset:0;width:100vw;height:100lvh;z-index:50;pointer-events:none}
+.knapp{display:inline-block;border:0;cursor:pointer;color:#fff;background:var(--rod);font:400 22px/1.15 var(--rub);text-decoration:none;padding:17px 34px 14px;border-radius:44% 56% 52% 48%/60% 54% 46% 40%;box-shadow:inset 0 5px 7px #ff8d8566,inset 0 -9px 14px #4d0006;animation:gung 5s ease-in-out infinite}
+.knapp:hover{background:#e51d25}
+@keyframes gung{50%{border-radius:54% 46% 45% 55%/48% 60% 40% 52%}}
+.topp{position:absolute;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;gap:20px;padding:34px var(--kant) 0;font:400 17px/1.3 var(--rub);text-shadow:0 2px 10px #000}
+.topp a{text-decoration:none}
+.topp a:hover,#sprak:hover{text-decoration:underline}
+#sprak{all:unset;cursor:pointer;white-space:nowrap}
+#sprak:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.arton{display:inline-block;background:var(--rod);color:#fff;font:400 .34em/1 var(--rub);padding:.36em .45em .24em;border-radius:.3em;vertical-align:1em}
+
+/* 18-årsfrågan */
+#sparr{min-height:100svh;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;background:#260609}
+#sparr img{width:100%;height:100svh;object-fit:cover;object-position:62% 50%}
+#sparr>div{padding:110px var(--kant) 60px;max-width:900px}
+#sparr h1{font:400 clamp(44px,5vw,104px)/1 var(--rub);white-space:nowrap}
+#sparr p{font-size:clamp(19px,1.5vw,26px);max-width:26em;margin:26px 0 34px}
+
+/* Startscenen */
+#start{position:relative;height:100svh;min-height:500px;display:flex;align-items:center;overflow:hidden}
+#scen{position:absolute;right:0;top:0;height:100%;width:min(100%,150svh);object-fit:cover;object-position:50% 60%;-webkit-mask:linear-gradient(90deg,transparent,#000 32%);mask:linear-gradient(90deg,transparent,#000 32%)}
+#start::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,var(--mork));pointer-events:none}
+#start .text{position:relative;z-index:2;width:min(50vw,112svh);margin-left:calc(var(--kant)*.5);padding-top:3svh}
+#start h1 img{width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
+#ingress{font-size:clamp(20px,1.75vw,34px);line-height:1.35;max-width:21em;margin:-1.4vw 0 26px;padding-left:9%;text-shadow:0 2px 12px #000,0 0 30px #000}
+.knappar{padding-left:9%;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+#sen{font:400 20px/1.2 var(--rub);color:var(--ben)}
+#fakta{position:absolute;z-index:3;right:var(--kant);bottom:26px;display:flex;flex-wrap:wrap;gap:4px 30px;color:var(--ben);font-size:17px;justify-content:flex-end}
+
+/* Nio miljoner celler blir en */
+#ned{height:340vh}
+.fast{position:sticky;top:0;height:100svh;overflow:hidden}
+#ned .fast{background:radial-gradient(ellipse 70% 60% at 50% 62%,#5a0a10,#1b0305 62%,var(--mork))}
+#ned canvas{position:absolute;inset:0;width:100%;height:100%}
+.tal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:translate(calc(var(--s)*-29vw),calc(var(--s)*0svh - 4svh));color:var(--ben);text-shadow:0 8px 50px #000,0 3px 0 #5e0b10}
+.tal b{transform:scale(calc(1 + var(--s)*.55));font-size:min(15.5vw,38svh);line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tal span{margin-top:calc(var(--s)*9svh);font:400 clamp(20px,2.4vw,46px)/1.2 var(--rub)}
+#ned .kvar{position:absolute;left:50%;bottom:9svh;height:min(66svh,40vw);width:auto;max-width:none;transform-origin:50% 100%;transform:translateX(-50%) scale(calc(.12 + var(--s)*.88));opacity:calc(var(--s)*12);filter:drop-shadow(0 30px 40px #000)}
+#ned .text{position:absolute;left:66%;right:var(--kant);top:50%;transform:translateY(-50%);opacity:var(--o);max-width:620px}
+#ned .text p,#film .text p,#jakt .text p{font-size:clamp(20px,1.6vw,30px);line-height:1.45;margin-top:18px}
+
+/* Trailern */
+#film{position:relative;padding:12svh var(--kant);isolation:isolate;overflow:clip}
+#film::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../bild/dose/ror.webp) 50%/cover}
+#film::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--mork),transparent 24% 74%,var(--mork)),radial-gradient(circle at 50%,#0a010255 20%,#0a0102d0)}
+#film .rad{display:flex;justify-content:center;align-items:center;gap:clamp(36px,5vw,110px)}
+#filmer{display:flex;gap:clamp(34px,4vw,80px);flex:none}
+#filmer div{position:relative;height:min(80svh,46vw,960px);aspect-ratio:9/16}
+#filmer div:nth-child(2){transform:translateY(5svh) scale(.88)}
+#filmer video{width:100%;height:100%;object-fit:cover;border-radius:34px;background:#000;display:block}
+#filmer div::after{content:"";position:absolute;inset:-27px -29px -46px;pointer-events:none;border:solid transparent;border-width:52px 58px 78px;border-image:url(../bild/dose/ram.webp) 120 130 178 130 stretch}
+#film .text{max-width:470px}
+
+/* De som är kvar */
+#lag{padding:16svh var(--kant) 10svh;background:radial-gradient(ellipse 80% 34% at 50% 62%,#64090f,transparent)}
+#lag h2{text-align:center;max-width:16em;margin:0 auto 8svh}
+#lag ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(16px,2vw,48px);max-width:2100px;margin:auto}
+#lag li{display:grid;grid-template-rows:min(44svh,24vw) auto;gap:22px}
+#lag img{height:118%;width:128%;max-width:none;margin:-9% -14% 0;object-fit:contain;object-position:50% 100%;align-self:end;will-change:transform;transform-origin:50% 100%;animation:andas 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-1.1s)}
+#lag li:hover img{animation-duration:.55s}
+@keyframes andas{50%{transform:scale(1.035,.965)}}
+#lag h3,#om h3{font-size:clamp(22px,1.75vw,34px);line-height:1.1}
+.sort{color:var(--svag);font-size:.92em}
+#lag li p:last-child{margin-top:8px}
+
+/* Jakten */
+#jakt{position:relative;height:100svh;min-height:680px;overflow:hidden;touch-action:manipulation;background:linear-gradient(var(--mork),transparent 16% 86%,var(--mork)),radial-gradient(ellipse 60% 62% at 50% 56%,#8c0f1444,#2a0406c4 66%,#0a0102 96%),url(../bild/dose/vavnad.webp) 50%/cover}
+#jakt .text{position:absolute;left:var(--kant);top:15svh;max-width:min(34em,40vw);z-index:4;pointer-events:none;text-shadow:0 2px 14px #2a0205}
+#raknare{position:absolute;right:var(--kant);top:14svh;text-align:right;z-index:4;pointer-events:none;color:var(--ben);font:400 20px/1.1 var(--rub)}
+#raknare b{display:block;font-size:clamp(70px,9vw,170px);line-height:.85}
+.fiende{all:unset;position:absolute;left:0;top:0;cursor:crosshair;width:var(--w);will-change:transform;z-index:2;-webkit-tap-highlight-color:transparent}
+.fiende:focus-visible{outline:4px solid #fff;outline-offset:4px;border-radius:50%}
+.fiende img{width:100%;pointer-events:none;-webkit-user-select:none;user-select:none}
+.fiende.svag{cursor:pointer}
+.fiende.svag img{filter:saturate(.2) brightness(1.35)}
+.fiende.slagen img{animation:small .32s}
+@keyframes small{0%{transform:scale(.72,1.25) rotate(-9deg)}45%{transform:scale(1.22,.8) rotate(8deg)}100%{transform:none}}
+#jag{position:absolute;left:0;top:0;height:min(27svh,240px);width:auto;max-width:none;pointer-events:none;z-index:3;will-change:transform}
+#traff{position:absolute;left:50%;bottom:13svh;transform:translateX(-50%);width:min(92vw,900px);text-align:center;z-index:4;pointer-events:none;font-size:clamp(18px,1.4vw,25px);line-height:1.4;text-shadow:0 2px 12px #000,0 0 30px #000}
+#traff b{display:block;font-size:1.6em;line-height:1.1}
+
+/* Genom kroppen */
+#om{height:640vh}
+#om .fast{background:radial-gradient(ellipse 60% 70% at 34% 52%,#4f060a,var(--mork) 78%)}
+.karta{position:absolute;left:max(-6svh,calc(30vw - 56svh));top:-5svh;width:112svh;height:112svh;transform-origin:var(--ox,50%) var(--oy,50%);transform:scale(var(--z,1));transition:transform 1.1s cubic-bezier(.3,.8,.3,1),transform-origin 1.1s cubic-bezier(.3,.8,.3,1)}
+.karta>img:first-child{width:100%;height:100%;-webkit-mask:radial-gradient(ellipse 47% 50% at 50% 50%,#000 62%,transparent);mask:radial-gradient(ellipse 47% 50% at 50% 50%,#000 62%,transparent)}
+.karta svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.karta path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vag{stroke:#ffe9e255;stroke-width:.55;stroke-dasharray:.1 1.5}
+.gatt{stroke:#ffe9e2;stroke-width:.8;filter:drop-shadow(0 0 1px #ff2b2b) drop-shadow(0 0 2px #ff2b2b)}
+.stopp button{all:unset;position:absolute;width:44px;height:44px;margin:-22px;cursor:pointer;display:grid;place-items:center}
+.stopp button::before{content:"";width:13px;height:13px;border-radius:50%;background:#ffe9e2;box-shadow:0 0 0 4px #7d0d12,0 0 18px 6px #ff2b2b99}
+.stopp button:hover::before{background:#fff;transform:scale(1.5)}
+.stopp button:focus-visible{outline:3px solid #fff;border-radius:50%}
+.karta .du{position:absolute;width:6.6%;transform:translate(-50%,-86%);filter:drop-shadow(0 3px 5px #000) drop-shadow(0 0 9px #ffb7a8);pointer-events:none}
+#om h2{position:absolute;right:var(--kant);left:58vw;top:max(84px,9svh);font-size:clamp(28px,2.5vw,50px);color:var(--ben);z-index:3}
+#om ol{position:absolute;left:56vw;right:calc(var(--kant)*.6);top:0;bottom:0}
+#om li{position:absolute;inset:14svh 0 4svh;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(9svh) scale(.94);transition:opacity .45s,transform .7s cubic-bezier(.2,.9,.3,1);visibility:hidden}
+#om li.nu{opacity:1;transform:none;visibility:visible}
+#om li img{width:min(100%,60svh);margin:0 auto -9svh;filter:drop-shadow(0 20px 40px #000)}
+#om li:nth-child(2) img{animation:slag 1s infinite}
+@keyframes slag{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.055)}24%{transform:scale(1)}33%{transform:scale(1.03)}}
+#om h3{font-size:clamp(46px,5.6vw,112px);line-height:.95;text-shadow:0 4px 24px #000,0 0 60px #000;position:relative}
+#om li p{font-size:clamp(19px,1.5vw,28px);line-height:1.42;max-width:25em;margin-top:14px;position:relative;text-shadow:0 2px 10px #000}
+
+/* Bilder kant i kant */
+#galleri{display:grid;grid-template-columns:1fr 1fr;position:relative}
+#galleri>p{grid-column:1/-1;padding:15svh var(--kant) 6svh;font-size:clamp(24px,2.7vw,52px);line-height:1.25;max-width:26em;margin:0 auto;text-align:center;text-wrap:balance}
+#galleri figure{margin:0;position:relative;overflow:hidden}
+#galleri a,#galleri img{display:block;width:100%}
+#galleri img{height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform 1.4s}
+#galleri figure:hover img{transform:scale(1.05)}
+#galleri figcaption{position:absolute;left:0;bottom:0;right:0;padding:60px 26px 18px;font:400 clamp(17px,1.5vw,28px)/1.2 var(--rub);background:linear-gradient(transparent,#0a0102d9);pointer-events:none}
+
+/* Våra texter */
+.las{padding:15svh var(--kant) 4svh;max-width:1900px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:30px clamp(30px,6vw,120px)}
+.las h2{position:sticky;top:12svh;align-self:start}
+.las article{max-width:40em;margin-bottom:64px}
+.las h3{font-size:clamp(25px,2vw,38px);line-height:1.12;margin-bottom:12px}
+.las article p{font-size:clamp(19px,1.2vw,23px);line-height:1.62}
+.las article p+p{margin-top:1em}
+.las time{color:var(--svag)}
+.las figure{margin:26px 0 0}
+.las figcaption{color:var(--svag);margin-top:8px}
+.las .utkast{display:block;width:fit-content;background:#ffe08a;color:#2b1a00;font-size:15px;line-height:1.3;padding:4px 10px;border-radius:6px;margin-bottom:12px}
+#aldre{grid-column:2;justify-self:start}
+#fler{padding:14svh 0 0}
+#fler h2{padding:0 var(--kant);font-size:clamp(28px,2.5vw,50px);margin-bottom:26px}
+#fler nav{display:flex}
+#fler a{position:relative;flex:1;height:min(38svh,30vw);overflow:hidden;font:400 clamp(26px,3vw,60px)/1 var(--rub);text-decoration:none}
+#fler img{width:100%;height:100%;object-fit:cover;filter:brightness(.62);transition:filter .3s,transform 1s}
+#fler a:hover img{filter:none;transform:scale(1.04)}
+#fler .pixlar{image-rendering:pixelated}
+#fler span{position:absolute;left:var(--kant);bottom:24px;text-shadow:0 2px 14px #000}
+footer{padding:44px var(--kant) 60px;color:var(--svag);font-size:16px}
+
+@media(max-width:1100px) and (min-width:801px){
+  #filmer div{height:min(74svh,52vw)}
+  #filmer div:nth-child(2){transform:none}
+  #film .rad{flex-direction:column}
+  #film .text{max-width:36em;text-align:center}
+  #lag ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 20px}
+  #lag li{grid-column:span 2;grid-template-rows:30vw auto}
+  #lag li:nth-child(4){grid-column:2/span 2}
+}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+  .topp{padding-top:26px;font-size:15px}
+  #sparr{grid-template-columns:1fr;align-items:start;grid-template-rows:46svh auto}
+  #sparr img{height:46svh;object-position:58% 50%}
+  #sparr>div{padding:26px var(--kant) 50px}
+  #start{align-items:flex-end}
+  #scen{width:100%;height:62%;top:0;object-position:66% 50%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+  #start::after{display:none}
+  #start .text{width:100%;margin:0;padding:0 14px 26px;text-align:center}
+  #start h1 img{width:min(100%,50svh);margin:auto}
+  #ingress{margin:-8px auto 20px;padding:0 10px}
+  .knappar{padding:0;justify-content:center}
+  #fakta{position:static;justify-content:center;gap:0 18px;margin:0;font-size:15px}
+  #start{flex-direction:column;justify-content:flex-end;padding-bottom:20px}
+  #start .text{padding-bottom:14px}
+  .tal{transform:translateY(calc(var(--s)*-32svh - 4svh))}
+  .tal b{font-size:min(17vw,30svh);transform:none}
+  .tal span{margin-top:0}
+  #ned .kvar{height:36svh;bottom:37svh}
+  #ned .text{left:var(--kant);right:var(--kant);top:auto;bottom:7svh;transform:none;text-align:center;max-width:none}
+  #film .rad{flex-direction:column}
+  #film .text{text-align:center}
+  #filmer{flex-direction:column;gap:74px;align-items:center}
+  #filmer div,#filmer div:nth-child(2){transform:none;height:auto;width:min(74vw,400px)}
+  #lag ul{grid-template-columns:1fr;gap:44px}
+  #lag li{grid-template-rows:auto;grid-template-columns:38vw 1fr;align-items:center;gap:20px}
+  #lag li:nth-child(even){grid-template-columns:1fr 38vw}
+  #lag li:nth-child(even) img{order:2}
+  #lag img{width:100%;height:auto;max-height:42vw;margin:0}
+  #jakt .text{max-width:none;right:clamp(86px,21vw,190px);top:12svh}
+  #jakt h2{font-size:clamp(27px,8vw,44px)}
+  #jakt .text p{margin-top:8px;font-size:18px}
+  #raknare{top:12svh;font-size:15px}
+  #raknare b{font-size:58px}
+  #jag{height:19svh}
+  .karta{left:50%;margin-left:-37svh;top:4svh;width:74svh;height:74svh}
+  .karta .du{width:9%}
+  #om .fast{background:radial-gradient(ellipse 100% 60% at 50% 40%,#4f060a,var(--mork) 85%)}
+  #om h2{left:var(--kant);right:var(--kant);top:auto;bottom:35svh;display:none}
+  #om ol{left:0;right:0;top:auto;height:44svh;background:linear-gradient(transparent,#0a0102e6 30%)}
+  #om li{inset:auto var(--kant) 6svh;display:block}
+  #om li img{display:none}
+  #galleri{grid-template-columns:1fr}
+  .las{grid-template-columns:1fr}
+  .las h2{position:static}
+  #aldre{grid-column:1}
+  #fler nav{flex-direction:column}
+  #fler a{height:44vw;flex:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

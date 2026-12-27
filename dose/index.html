@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Den här sidan är byggd för hand, bara för Dose. gor-sidor.py rör den inte. -->
 <html lang="sv">
 <head>
 <meta charset="utf-8">
@@ -11,44 +12,68 @@
 <meta property="og:url" content="https://pappapatrik.github.io/dose/">
 <meta property="og:image" content="https://pappapatrik.github.io/bild/dose/dela.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#260609">
+<meta name="theme-color" content="#0a0102">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3a33'/%3E%3Cpath d='M11 8l13 8-13 8z' fill='%23ffcf24'/%3E%3C/svg%3E">
 <link rel="preload" href="../typsnitt/fagocyt.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../stil.css">
+<link rel="stylesheet" href="dose.css">
 </head>
-<body data-spel="dose" class="spelsida s-dose">
-<header class="oppning">
-  <div id="ram" class="ram"></div>
-  <div class="topp">
-    <a id="hem" href="../"></a>
-    <button id="sprak" type="button"></button>
+<body>
+<div class="topp"><a id="hem" href="../"></a><button id="sprak" type="button"></button></div>
+
+<div id="sparr">
+  <img src="../bild/dose.webp" alt="">
+  <div>
+    <h1>Dose 1 of 1 <span class="arton">18+</span></h1>
+    <p id="fraga"></p>
+    <button id="svar" type="button" class="knapp"></button>
   </div>
-  <div class="text">
-    <h1 id="namn"></h1>
-    <p id="ingress"></p>
-    <div id="start"></div>
-  </div>
-</header>
-<nav id="delar"></nav>
-<main>
-  <section id="film">
-    <div id="filmer"></div>
-    <div id="fakta"></div>
-  </section>
-  <section id="tankar"><h2></h2><div class="lista"></div></section>
-  <section id="om"></section>
-  <section id="galleri"><h2></h2><div id="bilder"></div></section>
-  <section id="dagbok"><h2></h2><div><div class="lista"></div><button id="aldre" type="button" class="knapp"></button></div></section>
-  <section id="fler"><h2></h2><nav id="remsor"></nav></section>
-</main>
-<footer>
-  <h2 id="tack"></h2>
-  <dl id="tacklista"></dl>
-  <p id="slut"></p>
-</footer>
+</div>
+
+<div id="allt" hidden>
+  <header id="start">
+    <video id="scen" muted loop playsinline preload="none"></video>
+    <div class="text">
+      <h1><img src="../bild/dose/titel.webp" width="1150" height="639" alt="Dose 1 of 1"></h1>
+      <p id="ingress"></p>
+      <div class="knappar"><a id="sefilm" class="knapp" href="#film"></a><span id="sen"></span></div>
+    </div>
+    <ul id="fakta"></ul>
+  </header>
+  <main>
+    <section id="ned"><div class="fast">
+      <canvas></canvas>
+      <p class="tal"><b></b><span></span></p>
+      <img class="kvar" src="../bild/dose/cell/jag.webp" alt="">
+      <div class="text"><h2></h2><p></p></div>
+    </div></section>
+    <section id="film"><div class="rad"><div id="filmer"></div><div class="text"><h2></h2><p></p></div></div></section>
+    <section id="lag"><h2></h2><ul></ul></section>
+    <section id="jakt">
+      <div class="text"><h2></h2><p></p></div>
+      <p id="raknare"><b>0</b> <span></span></p>
+      <div id="fiender"></div>
+      <img id="jag" src="../bild/dose/cell/jag.webp" alt="">
+      <p id="traff" aria-live="polite"></p>
+    </section>
+    <section id="om"><div class="fast">
+      <div class="karta"><img src="../bild/dose/kropp.webp" alt="" loading="lazy">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path class="vag"/><path class="gatt"/></svg>
+        <div class="stopp"></div><img class="du" src="../bild/dose/cell/jag.webp" alt=""></div>
+      <h2></h2>
+      <ol></ol>
+    </div></section>
+    <section id="galleri"><h2 class="dold"></h2><p></p></section>
+    <section id="tankar" class="las"><h2></h2><div class="lista"></div></section>
+    <section id="dagbok" class="las"><h2></h2><div class="lista"></div><button id="aldre" type="button" class="knapp"></button></section>
+    <section id="fler"><h2></h2><nav></nav></section>
+  </main>
+  <footer id="slut"></footer>
+</div>
+<canvas id="blod" aria-hidden="true"></canvas>
 <noscript><p>Sidan behöver JavaScript. <a href="../">Pappa Patrik &amp; Walter Spelar</a>.</p></noscript>
 <script src="../innehall.js"></script>
 <script src="../texter.js"></script>
-<script src="../sida.js"></script>
+<script src="blod.js"></script>
+<script src="dose.js"></script>
 </body>
 </html>
