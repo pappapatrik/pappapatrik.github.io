@@ -91,7 +91,7 @@ const SPEL = [
   },
   {
     id: "dose", visa: true, grupp: "ladda", namn: "Dose 1 of 1", arton: true,
-    bild: "bild/dose.webp", lank: "",
+    bild: "bild/dose.webp", lank: "https://pappapatrik.github.io/dose-installera/",
     text: {
       sv: "Du är kroppens immunförsvar, och allt som har tagit sig in ska ut.",
       en: "You are the body’s immune system, and everything that got in has to get out."

@@ -40,7 +40,8 @@ a{color:inherit}
 #start h1 img{width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
 #ingress{font-size:clamp(20px,1.75vw,34px);line-height:1.35;max-width:21em;margin:-1.4vw 0 26px;padding-left:9%;text-shadow:0 2px 12px #000,0 0 30px #000}
 .knappar{padding-left:9%;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
-#sen{font:400 20px/1.2 var(--rub);color:var(--ben)}
+.knapp.tyst{background:#1d0204cc;box-shadow:inset 0 0 0 2px #8a1a1f}
+.knapp.tyst:hover{background:#4d060a}
 #fakta{position:absolute;z-index:3;right:var(--kant);bottom:26px;display:flex;flex-wrap:wrap;gap:4px 30px;color:var(--ben);font-size:17px;justify-content:flex-end}
 
 /* Nio miljoner celler blir en */

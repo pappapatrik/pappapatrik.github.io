@@ -2,7 +2,7 @@
 // ---- Texterna på den här sidan. Ingress, fakta, filmer, bilder och de tre rubrikerna ligger i ../innehall.js. ----
 const DOSE = {
   sv: {
-    celler: "celler kvar", cell: "cell kvar",
+    ladda: "Ladda ner gratis", celler: "celler kvar", cell: "cell kvar",
     lagRubrik: "De som är kvar på din sida", lag: [
       ["jag", "DOSE 1 OF 1", "Makrofag", "Du. Du äter, du sliter, du bär."],
       ["generalen", "THE GENERAL", "T-hjälparcell", "Ger orderna. Minns varje infektion patienten har överlevt, och är trött på dem allihop."],
@@ -25,7 +25,7 @@ const DOSE = {
       ["Njuren", "Rören. När de är torra rör sig ingenting. När floden kommer rör sig allt."]]
   },
   en: {
-    celler: "cells left", cell: "cell left",
+    ladda: "Download for free", celler: "cells left", cell: "cell left",
     lagRubrik: "The ones still on your side", lag: [
       ["jag", "DOSE 1 OF 1", "Macrophage", "You. You eat, you tear, you carry."],
       ["generalen", "THE GENERAL", "Helper T cell", "Gives the orders. Remembers every infection the patient has survived, and is tired of all of them."],
@@ -84,7 +84,7 @@ const ORGAN = [["lunga", 41, 43], ["hjarta", 51.5, 40], ["lever", 43, 56], ["mar
     $("#sprak").textContent = t.sprak; $("#sprak").lang = t.sprakKod;
     $("#fraga").textContent = t.fraga; $("#svar").textContent = t.svar;
     $("#ingress").textContent = S.text[sprak];
-    $("#sefilm").textContent = t.seFilm; $("#sen").textContent = t.knappSen;
+    $("#sefilm").textContent = t.seFilm; $("#sen").textContent = d.ladda; $("#sen").href = S.lank;
     $("#fakta").replaceChildren(...S.fakta[sprak].map((f) => el("li", { textContent: f })));
     $("#ned h2").textContent = om[0][0]; $("#ned .text p").textContent = om[0][1];
     $("#film h2").textContent = om[1][0]; $("#film .text p").textContent = om[1][1];
@@ -263,7 +263,7 @@ const ORGAN = [["lunga", 41, 43], ["hjarta", 51.5, 40], ["lever", 43, 56], ["mar
     rita(); matt(); Blod.start(); requestAnimationFrame(varv);
     if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
   };
-  $("#svar").onclick = () => { $("#svar").disabled = true; minns(() => sessionStorage, "arton", "ja"); Blod.rida(() => { visa(); $("#sefilm").focus({ preventScroll: true }); }); };
+  $("#svar").onclick = () => { $("#svar").disabled = true; minns(() => sessionStorage, "arton", "ja"); Blod.rida(() => { visa(); $("#sen").focus({ preventScroll: true }); }); };
   $("#sprak").onclick = () => { sprak = TEXT[sprak].sprakKod; minns(() => localStorage, "sprak", sprak); rita(); };
   $("#sefilm").onclick = (e) => { e.preventDefault(); $("#film").scrollIntoView({ behavior: stilla ? "instant" : "smooth" }); };
   $("#aldre").onclick = () => { alla = true; rita(); };
