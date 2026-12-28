@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Den här sidan är byggd för hand, bara för ScoreForge. Zip-filerna byggs av verktyg/scoreforge-paket.py, utan låtar. -->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScoreForge – Pappa Patrik &amp; Walter Spelar</title>
+<meta name="description" content="Lär dig spela låtar på gehör, på piano och gitarr. Gratis för Windows och Mac.">
+<meta property="og:title" content="ScoreForge – Pappa Patrik &amp; Walter Spelar">
+<meta property="og:description" content="Lär dig spela låtar på gehör, på piano och gitarr. Gratis för Windows och Mac.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pappapatrik.github.io/scoreforge/">
+<meta property="og:image" content="https://pappapatrik.github.io/bild/scoreforge/dela.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238f7dff'/%3E%3Cpath d='M9 13v8M16 9v14M23 12v8' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="scoreforge.css">
+</head>
+<body>
+<div class="topp"><a id="hem" href="../"></a><button id="sprak" type="button"></button></div>
+<header id="start">
+  <div class="text">
+    <h1>ScoreForge</h1>
+    <p id="ingress"></p>
+    <a class="knapp" href="#ladda"></a>
+  </div>
+  <div class="scen">
+    <div id="banor" aria-hidden="true"></div>
+    <b id="ackord" aria-hidden="true"></b>
+    <div id="hjalp"><p id="gor" aria-live="polite"></p><ol id="tagna"></ol><div id="slutet" hidden><button id="slinga" class="knapp ljus" type="button"></button><button id="om" class="knapp tyst" type="button"></button></div></div>
+  </div>
+  <div id="klaviatur"></div>
+</header>
+<main>
+  <section id="gehor">
+    <div class="text"><h2></h2><p></p></div>
+    <div class="ova"><button id="lyssna" type="button"><i aria-hidden="true"></i><span></span></button>
+      <div id="svar"></div><p id="domen" aria-live="polite"></p></div>
+  </section>
+  <section id="gitarr">
+    <div class="text"><h2></h2><p></p><div id="grepp"></div></div>
+    <div id="bild"></div>
+    <canvas id="strangar"></canvas>
+    <p class="liten"></p><button id="slaan" class="knapp ljus" type="button"></button>
+  </section>
+  <section id="spela">
+    <figure class="stor"><img src="../bild/scoreforge/spela.webp" alt="" width="1600" height="900" loading="lazy"></figure>
+    <div class="text"><h2></h2><p></p></div>
+  </section>
+  <section id="mobil">
+    <div class="text"><h2></h2><p></p></div>
+    <figure class="lur"><img src="../bild/scoreforge/mobil.webp" alt="" width="1688" height="780" loading="lazy"></figure>
+  </section>
+  <section id="ladda">
+    <h2></h2><p class="latar"></p>
+    <div id="paket"></div>
+    <div id="behov"><h3></h3><ul></ul></div>
+  </section>
+  <section id="tankar"><h2></h2><div class="lista"></div></section>
+  <section id="ai"><h2></h2><p class="vem"></p><div class="lista"></div></section>
+  <section id="dagbok"><h2></h2><div class="lista"></div><button id="aldre" class="knapp tyst" type="button"></button></section>
+  <section id="galleri"><h2></h2><div></div></section>
+  <section id="fler"><h2></h2><nav></nav></section>
+</main>
+<footer id="slut"></footer>
+<noscript><p>Sidan behöver JavaScript. Ladda ner ScoreForge för <a href="ScoreForge-PC.zip">Windows</a> eller <a href="ScoreForge-Mac.zip">Mac</a>.</p></noscript>
+<script src="../innehall.js"></script>
+<script src="../texter.js"></script>
+<script src="ljud.js"></script>
+<script src="scoreforge.js"></script>
+</body>
+</html>

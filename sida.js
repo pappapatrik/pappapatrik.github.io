@@ -27,7 +27,7 @@
     const bild = el("a", { className: "ram", href: s.id + "/", tabIndex: -1 }, spelbild(s, s.alt[sprak]));
     bild.setAttribute("aria-hidden", "true");
     return el("article", { className: "falt s-" + s.id }, bild,
-      el("div", { className: "text" }, ...(s.lank && s.grupp === "annat" ? [] : [el("p", { className: "lage", textContent: s.lank ? t[s.grupp] : t.pagang })]),
+      el("div", { className: "text" }, ...(s.lank && (s.grupp === "annat" || s.grupp === "program") ? [] : [el("p", { className: "lage", textContent: s.lank ? t[s.grupp] : t.pagang })]),
         el("h2", {}, ...namn(s)), el("p", { textContent: s.text[sprak] }),
         el("a", { className: "knapp", href: s.id + "/", textContent: t.knappSida.replace("{namn}", s.namn) }), ...senast(s)));
   };
@@ -70,6 +70,10 @@
     $("#pagang").hidden = !pagang.length;
     $("#pagang h2").textContent = t.kommande;
     $("#pagang div").replaceChildren(...pagang.map(kommer));
+    const program = PROGRAM.filter((s) => s.visa);
+    $("#program").hidden = !program.length;
+    $("#program h2").textContent = t.program;
+    $("#program div").replaceChildren(...program.map(falt));
     const annat = spel.filter((s) => s.grupp === "annat");
     $("#annat").hidden = !annat.length;
     $("#annat h2").textContent = t.annat;

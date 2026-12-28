@@ -97,6 +97,15 @@ a,button{color:inherit;font:inherit}
 .kommer .lage{font-weight:700;font-size:17px}
 .kommer .tack{grid-column:1/-1;max-width:none;padding:16px var(--kant) 20px;color:var(--svag);font-size:15px}
 
+/* Startsidan: program. ScoreForge har sin egen natt med lila sken. */
+#program{padding:0}
+#program>h2{padding:clamp(48px,6vw,104px) var(--kant) clamp(22px,2.6vw,42px)}
+.s-scoreforge{--bg:#0a0c16;--yta:#13162a;--fg:#f0f2fb;--svag:#b9bfd8;--linje:#2a2f4a;--knapp:#7461f2;--knapptext:#fff;--rub:"Segoe UI",system-ui,sans-serif;--runt:16px}
+.falt.s-scoreforge{background:radial-gradient(60% 80% at 0 100%,#2a1f55,transparent),var(--bg)}
+.falt.s-scoreforge h2{font-size:clamp(50px,6.2vw,112px);letter-spacing:-.045em}
+.falt.s-scoreforge .ram{width:66%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.falt.s-scoreforge .ram img{object-position:50% 100%}
+
 /* Spelens sidor */
 .topp{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--kant)}
 #hem{display:flex;align-items:center;min-height:44px;font:700 19px/1.2 Barlow,"Segoe UI",sans-serif;letter-spacing:-.01em;text-decoration:none}
@@ -179,7 +188,7 @@ noscript p{padding:20px}
 @media(max-width:900px){
   body{font-size:18px}
   .falt,.oppning{min-height:0;grid-template-rows:none}
-  .falt .ram,.oppning .ram,:is(.falt.s-frost,.s-frost .oppning,.falt.s-dose,.s-dose .oppning,.falt.s-frostline,.s-frostline .oppning) .ram{position:relative;width:100%;aspect-ratio:4/3;clip-path:none;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+  .falt .ram,.oppning .ram,:is(.falt.s-frost,.s-frost .oppning,.falt.s-dose,.s-dose .oppning,.falt.s-frostline,.s-frostline .oppning,.falt.s-scoreforge) .ram{position:relative;width:100%;aspect-ratio:4/3;clip-path:none;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
   :is(.falt.s-frostline,.s-frostline .oppning) .ram{-webkit-mask:none;mask:none;clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}
   :is(.falt.s-dose,.s-dose .oppning) .ram{-webkit-mask:none;mask:none;clip-path:ellipse(120% 100% at 50% 0)}
   .falt.s-frostline::before,.s-frostline .oppning::before,.falt.s-frostline::after,.s-frostline .oppning::after{display:none}

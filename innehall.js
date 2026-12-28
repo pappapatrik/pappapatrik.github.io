@@ -160,6 +160,26 @@ const PAGANG = [
   }
 ];
 
+// Program, alltså sådant som inte är spel. Visas under "Program" på startsidan och har en egen sida precis som spelen.
+// Visa aldrig våra egna låtar här: inga låtnamn, noter eller skärmbilder där de syns.
+const PROGRAM = [
+  {
+    id: "scoreforge", visa: true, grupp: "program", namn: "ScoreForge", bild: "bild/scoreforge/start.webp",
+    lank: "scoreforge/", filer: ["ScoreForge-PC.zip", "ScoreForge-Mac.zip"], // byggs av verktyg/scoreforge-paket.py
+    text: {
+      sv: "Lär dig spela låtar på gehör, på piano och gitarr. Du spelar direkt och får veta vad det heter efteråt.",
+      en: "Learn to play songs by ear, on piano and guitar. You play right away and learn what it is called afterwards."
+    },
+    alt: { sv: "ScoreForge visar vilka tangenter som hör till ackordet G", en: "ScoreForge showing which keys belong to the chord G" },
+    bilder: [
+      ["bild/scoreforge/spela.webp", { sv: "Spela med i en övningslåt. Färgade fält faller mot tangenterna och ackordet står till höger.", en: "Playing along with a practice song. Coloured bars fall towards the keys and the chord is shown on the right." }],
+      ["bild/scoreforge/piano.webp", { sv: "Första ackordet på piano", en: "The first chord on piano" }],
+      ["bild/scoreforge/gitarr.webp", { sv: "Första ackordet på gitarr", en: "The first chord on guitar" }]
+    ],
+    mobil: { sv: "ScoreForge på mobilen. Brickor med tonernas namn faller mot tangenterna.", en: "ScoreForge on a phone. Tiles with the names of the notes fall towards the keys." }
+  }
+];
+
 // Sidans egna texter.
 const TEXT = {
   sv: {
@@ -167,7 +187,7 @@ const TEXT = {
     beskrivning: "Egna spel att spela i webbläsaren eller ladda ner.",
     spela: "Spela i webbläsaren", ladda: "Ladda ner till datorn",
     knappSida: "Mer om {namn}", "knapp-spela": "Spela gratis", "knapp-ladda": "Ladda ner", "knapp-annat": "Öppna", knappSen: "På gång", pagang: "På gång",
-    annat: "Annat vi gör", kommande: "På gång", ingetDatum: "Under utveckling i Unreal Engine. Inget släppdatum än.", om: "Om spelet", tankar: "Så tänkte vi", dagbok: "Dagbok", aldre: "Visa äldre",
+    annat: "Annat vi gör", kommande: "På gång", program: "Program", ingetDatum: "Under utveckling i Unreal Engine. Inget släppdatum än.", om: "Om spelet", tankar: "Så tänkte vi", dagbok: "Dagbok", aldre: "Visa äldre",
     fraga: "Trailern och bilderna är mycket blodiga och visas bara för dig som har fyllt 18.", svar: "Jag har fyllt 18, visa",
     bilder: "Bilder", fler: "Fler spel", tack: "Tack till", film: "Trailer", seFilm: "Se trailern", start: "Till startsidan",
     sprak: "English", sprakKod: "en"
@@ -177,7 +197,7 @@ const TEXT = {
     beskrivning: "Homemade games to play in the browser or download.",
     spela: "Play in the browser", ladda: "Download to your computer",
     knappSida: "More about {namn}", "knapp-spela": "Play for free", "knapp-ladda": "Download", "knapp-annat": "Open", knappSen: "Coming", pagang: "In the works",
-    annat: "Other things we make", kommande: "In the works", ingetDatum: "In development in Unreal Engine. No release date yet.", om: "About the game", tankar: "What we were thinking", dagbok: "Diary", aldre: "Show older",
+    annat: "Other things we make", kommande: "In the works", program: "Programs", ingetDatum: "In development in Unreal Engine. No release date yet.", om: "About the game", tankar: "What we were thinking", dagbok: "Diary", aldre: "Show older",
     fraga: "The trailer and pictures are very gory and only shown if you are 18 or older.", svar: "I am 18 or older, show them",
     bilder: "Pictures", fler: "More games", tack: "Thanks to", film: "Trailer", seFilm: "Watch the trailer", start: "To the front page",
     sprak: "Svenska", sprakKod: "sv"
