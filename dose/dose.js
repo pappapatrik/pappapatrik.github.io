@@ -1,7 +1,7 @@
 "use strict";
 // ---- Texterna på den här sidan. Ingress, fakta, filmer, bilder och de tre rubrikerna ligger i ../innehall.js. ----
 const DOSE = {
-  sv: {
+  sv: { ai: ["AI:n får ordet", "Den här texten är skriven av AI:n, inte av oss."],
     ladda: "Ladda ner gratis", celler: "celler kvar", cell: "cell kvar",
     lagRubrik: "De som är kvar på din sida", lag: [
       ["jag", "DOSE 1 OF 1", "Makrofag", "Du. Du äter, du sliter, du bär."],
@@ -24,7 +24,7 @@ const DOSE = {
       ["Tarmen", "Revet. De som bor här är skygga och rädda för dig. Samla dem, så växer revet tillbaka."],
       ["Njuren", "Rören. När de är torra rör sig ingenting. När floden kommer rör sig allt."]]
   },
-  en: {
+  en: { ai: ["A word from the AI", "This text was written by the AI, not by us."],
     ladda: "Download for free", celler: "cells left", cell: "cell left",
     lagRubrik: "The ones still on your side", lag: [
       ["jag", "DOSE 1 OF 1", "Macrophage", "You. You eat, you tear, you carry."],
@@ -71,6 +71,7 @@ const ORGAN = [["lunga", 41, 43], ["hjarta", 51.5, 40], ["lever", 43, 56], ["mar
     ...(x.datum ? [el("time", { dateTime: x.datum, textContent: datum(x.datum) })] : []),
     el("h3", { textContent: ord(x, "rubrik") }),
     ...ord(x, "text").split(/\n\s*\n/).map((r) => r.trim()).filter(Boolean).map((r) => el("p", { textContent: r })),
+    ...(x.av ? [el("p", { className: "av", textContent: ord(x, "av") })] : []),
     ...(x.bild ? [el("figure", {}, el("img", { src: "../" + x.bild, alt: ord(x, "bildtext"), loading: "lazy" }), el("figcaption", { textContent: ord(x, "bildtext") }))] : []));
   const visaDel = (id, rubrik, lista) => { $("#" + id).hidden = !lista.length; $(`#${id} h2`).textContent = rubrik; $(`#${id} .lista`).replaceChildren(...lista.map(artikel)); };
 
@@ -113,7 +114,7 @@ const ORGAN = [["lunga", 41, 43], ["hjarta", 51.5, 40], ["lever", 43, 56], ["mar
     $(".stopp").replaceChildren(...d.organ.map(([namn], i) => { const b = el("button", { type: "button" }); b.setAttribute("aria-label", namn); b.style.left = ORGAN[i][1] + "%"; b.style.top = ORGAN[i][2] + "%"; b.onclick = () => tillOrgan(i); return b; }));
     nuOrgan = -1;
     $("#galleri h2").textContent = t.bilder; $("#galleri>p").textContent = om[2][1];
-    visaDel("tankar", t.tankar, texter("tankar"));
+    visaDel("tankar", t.tankar, texter("tankar")); visaDel("ai", d.ai[0], texter("ai")); $("#ai .vem").textContent = d.ai[1];
     const dagar = [...texter("dagbok")].sort((a, b) => b.datum.localeCompare(a.datum));
     visaDel("dagbok", t.dagbok, dagar.slice(0, alla ? undefined : 6));
     $("#aldre").hidden = alla || dagar.length <= 6; $("#aldre").textContent = t.aldre;

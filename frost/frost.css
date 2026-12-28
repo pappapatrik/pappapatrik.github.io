@@ -99,6 +99,13 @@ h1 img{width:336px;height:117px}
 #tankar img,#galleri img{width:100%;height:auto;box-shadow:0 0 0 2px #05060b,0 0 0 4px #4a5470}
 .utkast{display:inline-block;font:400 24px/1 var(--pix);background:#ffe27a;color:#241b00;padding:4px 10px 6px;margin-bottom:14px}
 
+/* AI:ns kommentar: en pratruta som i spelet */
+h3:empty{display:none}
+#ai{width:min(784px,100% - 2*var(--kant));margin:clamp(20px,5vh,60px) auto clamp(40px,8vh,90px);padding:clamp(24px,4vw,40px);background:var(--ruta);box-shadow:0 0 0 4px var(--kantlinje),0 0 0 8px #6f8fb8,0 0 0 12px var(--kantlinje)}
+#ai h2{color:#a9d3ff}
+#ai .vem{font:400 24px/1.1 var(--pix);color:var(--svag);margin:12px 0 26px}
+#ai article>p{margin-bottom:1.05em;font-size:20px;line-height:1.62}
+#ai .av{font:400 24px/1.1 var(--pix)!important;color:#a9d3ff;margin:0!important}
 #trailer{padding:clamp(60px,9vh,110px) var(--kant)}
 #trailer h2,#film{max-width:min(1280px,142svh);margin-inline:auto}
 #trailer h2,#galleri h2,#dagbok h2,#ladda h2{margin-bottom:26px}

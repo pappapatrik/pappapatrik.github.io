@@ -1,7 +1,7 @@
 "use strict";
 // ---- Texterna på den här sidan. Ingress, fakta, film, bilder och de tre rubrikerna ligger i ../innehall.js. ----
 const FL = {
-  sv: {
+  sv: { ai: ["AI:n får ordet", "Insändare. Skriven av AI:n, inte av redaktionen."],
     mal: "MÅL!", period: "P",
     serier: ["Länsserien", "Trean", "Tvåan", "Ettan", "Elitligan"],
     steg: [null, // första steget är "Börja längst ner" ur innehall.js
@@ -14,7 +14,7 @@ const FL = {
     topp: (k) => `${k} klart för Elitligan`, toppText: "Så kan det stå i Isbladet om du lyckas. Tidningen skriver om omgången efter matcherna.",
     fakta: "Kort om spelet", annonser: "Annonser", foto: "Bilder ur spelet", ishall: "ishall"
   },
-  en: {
+  en: { ai: ["A word from the AI", "Letter to the editor. Written by the AI, not by the editors."],
     mal: "GOAL!", period: "P",
     serier: ["County League", "Third Division", "Second Division", "First Division", "Elite League"],
     steg: [null,
@@ -53,6 +53,7 @@ const SKYLT = [[[.46833, .63418], [.51421, .66009], [.46833, .64121]], [[.31079,
     ...(x.datum ? [el("time", { dateTime: x.datum, textContent: datum(new Date(x.datum + "T12:00")) })] : []),
     el("h3", { textContent: ord(x, "rubrik") }),
     ...ord(x, "text").split(/\n\s*\n/).map((r) => r.trim()).filter(Boolean).map((r) => el("p", { textContent: r })),
+    ...(x.av ? [el("p", { className: "av", textContent: ord(x, "av") })] : []),
     ...(x.bild ? [el("figure", {}, el("img", { src: "../" + x.bild, alt: ord(x, "bildtext"), loading: "lazy" }), el("figcaption", { textContent: ord(x, "bildtext") }))] : []));
   const visaDel = (id, rubrik, lista) => { $("#" + id).hidden = !lista.length; $(`#${id} h2`).textContent = rubrik; $(`#${id} .lista`).replaceChildren(...lista.map(artikel)); };
 
@@ -167,7 +168,7 @@ const SKYLT = [[[.46833, .63418], [.51421, .66009], [.46833, .64121]], [[.31079,
     $("#fakta h2").textContent = d.fakta; $("#fakta ul").replaceChildren(...S.fakta[sprak].map((x) => el("li", { textContent: x })));
     $("#galleri h2").textContent = d.foto;
     $("#galleri>div").replaceChildren(...S.bilder.map(([b, text]) => el("figure", {}, el("a", { href: fil(b) }, el("img", { src: fil(b), alt: text[sprak], width: 1280, height: 720, loading: "lazy" })), el("figcaption", { textContent: text[sprak] }))));
-    visaDel("tankar", t.tankar, texter("tankar"));
+    visaDel("tankar", t.tankar, texter("tankar")); visaDel("ai", d.ai[0], texter("ai")); $("#ai .vem").textContent = d.ai[1];
     const dagar = [...texter("dagbok")].sort((a, b) => b.datum.localeCompare(a.datum)); visaDel("dagbok", t.dagbok, dagar.slice(0, alla ? undefined : 6));
     $("#aldre").hidden = alla || dagar.length <= 6; $("#aldre").textContent = t.aldre;
     $("#fler h2").textContent = d.annonser;

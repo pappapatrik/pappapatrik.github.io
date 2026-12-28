@@ -2,7 +2,7 @@
 // ---- Texterna på den här sidan. Ingress, fakta, film, bilder och de tre rubrikerna ligger i ../innehall.js. ----
 // Sakerna, replikerna och kapitlen är spelets egna ord.
 const FR = {
-  sv: {
+  sv: { ai: ["AI:n får ordet", "Skrivet av AI:n, inte av Patrik och Walter"],
     leta: "Leta", vaska: "Ryggsäck",
     saker: [["Fotogendunk", "Bränsle till kaminen."], ["Ved", "Kluvna vedträn."], ["Batteri", "Laddar ficklampan full."], ["Blåbärssoppa", "Från förra sommarens skog."], ["Filt", "Svep den om dig."], ["Mjölkchoklad", "Snabb energi."]],
     varme: "Värme", bransle: "Fotogen", fyll: "Fyll på", hang: "Häng för fönstret", taner: "Ta ner filten", utifran: "Fönstret sett från gatan",
@@ -11,7 +11,7 @@ const FR = {
     kapitel: [[0, "Första veckan"], [7, "Vintern"], [15, "Första kölden"], [24, "Mörkret"], [49.5, "Midvinter"]], sist: "Årets längsta natt. Härifrån blir det bara ljusare.",
     ladda: "Klara vintern själv", bilder: "Bilder ur spelet"
   },
-  en: {
+  en: { ai: ["A word from the AI", "Written by the AI, not by Patrik and Walter"],
     leta: "Search", vaska: "Backpack",
     saker: [["Kerosene can", "Fuel for the heater."], ["Firewood", "Split logs."], ["Battery", "Fully charges the flashlight."], ["Blueberry soup", "From last summer's forest."], ["Blanket", "Wrap it around you."], ["Milk chocolate", "Quick energy."]],
     varme: "Warmth", bransle: "Kerosene", fyll: "Refuel", hang: "Cover the window", taner: "Take the blanket down", utifran: "The window seen from the street",
@@ -46,6 +46,7 @@ const FR = {
     ...ord(x, "text").split(/\n\s*\n/).map((r) => r.trim()).filter(Boolean).flatMap((r) => { // en bild får stå vid stycket den hör till
       const i = mellan.findIndex(([o]) => new RegExp(o === "zon" ? "\\b(Zonen|the Zone)\\b" : o === "prototyp" ? "prototyp" : o, "i").test(r)); return [el("p", { textContent: r }), ...(i < 0 ? [] : [ruta(mellan.splice(i, 1)[0])])];
     }),
+    ...(x.av ? [el("p", { className: "av", textContent: ord(x, "av") })] : []),
     ...(x.bild ? [ruta([0, x.bild, { [sprak]: ord(x, "bildtext") }])] : []));
   const visaDel = (id, rubrik, lista, mellan = []) => { $("#" + id).hidden = !lista.length; $(`#${id} h2`).textContent = rubrik; $(`#${id} .lista`).replaceChildren(...lista.map((x) => artikel(x, mellan))); };
 
@@ -97,7 +98,7 @@ const FR = {
     $("#varmen h2").textContent = om[0][0]; $("#varmen .om").textContent = om[0][1]; $("#n-varme").textContent = d.varme; $("#n-bransle").textContent = d.bransle; $("#fyll").textContent = d.fyll; filtknapp(); $("#utifran figcaption").textContent = d.utifran; if (lage) $("#rune span").textContent = d.rune[lage];
     $("#s-hem").textContent = d.hemma; $("#s-bruk").textContent = d.bruket; nyss = "";
     [om[1], om[2], [d.kapitel[4][1], d.sist]].forEach(([r, x], i) => { const e = document.querySelectorAll("#kapitel>div")[i]; e.querySelector("h2").textContent = r; e.querySelector("p").textContent = x; });
-    const egna = texter("tankar"); visaDel("tankar", t.tankar, egna, [...S.mellan]);
+    const egna = texter("tankar"); visaDel("tankar", t.tankar, egna, [...S.mellan]); visaDel("ai", d.ai[0], texter("ai")); $("#ai .vem").textContent = d.ai[1];
     const f = S.filmer[0], v = el("video", { controls: true, playsInline: true, preload: "none", poster: fil(f.omslag), src: fil(f.fil) }); v.setAttribute("aria-label", f.namn[sprak]); $("#trailer h2").textContent = t.film; $("#film").replaceChildren(v);
     $("#ladda h2").textContent = d.ladda; $("#fakta").replaceChildren(...S.fakta[sprak].map((x) => el("li", { textContent: x }))); $("#varning").textContent = S.varning[sprak];
     const visade = egna.length ? S.mellan.map((m) => m[1]) : [];
