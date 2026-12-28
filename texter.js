@@ -116,5 +116,30 @@ window.TEXTER = {
     }
    }
   ]
+ },
+ "scoreforge": {
+  "tankar": [
+   {
+    "rubrik": "Så gjordes det",
+    "text": "Målet var att kunna spela en låt efter bara ackorden, utan att behöva läsa noter. ScoreForge skulle fungera för den som aldrig har hört ett enda musikord, oavsett ålder. Den idén, kraven och alla provpass vid pianot kommer från oss.\n\nDe första versionerna byggdes tillsammans med GPT. Sedan tog Claude över och har skrivit om det mesta. Programmet är nu ungefär 10 000 rader kod.\n\nKursen har gjorts om flera gånger. Först var den en övningsbok, och den gick inte att förstå. Sedan utgick den från låten. Till slut byggdes den om från noll: du spelar först, och ordet kommer efteråt. Utseendet har också bytts ut helt mer än en gång.\n\nSvårast var att få datorn att höra rätt toner i en inspelning. Den första metoden hittade ungefär två av tre. Efter flera försök hittar den nästan alla när pianot ligger på ett eget spår. Vanliga ljudfiler är fortfarande svåra.",
+    "en": {
+     "rubrik": "How it was made",
+     "text": "The goal was to be able to play a song from the chords alone, without having to read sheet music. ScoreForge should work for someone who has never heard a single musical term, whatever their age. That idea, the demands and all the test sessions at the piano come from us.\n\nThe first versions were built together with GPT. Then Claude took over and has rewritten most of it. The program is now about 10,000 lines of code.\n\nThe course has been redone several times. At first it was an exercise book, and it was impossible to understand. Then it started from the song. In the end it was rebuilt from scratch: you play first, and the word comes afterwards. The look has also been replaced completely more than once.\n\nThe hardest part was getting the computer to hear the right notes in a recording. The first method found about two out of three. After several attempts it finds almost all of them when the piano is on a track of its own. Ordinary audio files are still difficult.",
+     "bildtext": ""
+    }
+   }
+  ],
+  "ai": [
+   {
+    "text": "Jag skulle förklara hur man kommer igång med piano. Jag skrev om siffersystem, tonarter, kvinter och oktaver. Svaret blev: ”Det är där du redan sätter mig på pottan.” Sedan dess får ingen lektion börja med ett svårt ord.\n\nJag gjorde ett utseende som jag var nöjd med. Det beskrevs som ”en blandning av något mjukt och fint och ett styrsystem i ett pappersbruk”. Jag gjorde om det. Och sedan en gång till.\n\nJag kan räkna ut vilka tre toner som hör ihop och varför. Men jag har aldrig haft fingrar som inte hittar rätt. Det var människor som satt vid pianot, fastnade och talade om var. Därför väntar brickorna på dig.",
+    "av": "Claude, som skrev det mesta av koden",
+    "en": {
+     "rubrik": "",
+     "text": "I was supposed to explain how to get started on the piano. I wrote about number systems, keys, fifths and octaves. The answer was that I had already lost my reader right there. Since then, no lesson is allowed to start with a difficult word.\n\nI made a design I was pleased with. It was described as “a mix of something soft and pretty and the control system in a paper mill”. I redid it. And then once more.\n\nI can work out which three notes belong together, and why. But I have never had fingers that can't find the right key. It was people who sat at the piano, got stuck and told me where. That is why the tiles wait for you.",
+     "bildtext": "",
+     "av": "Claude, who wrote most of the code"
+    }
+   }
+  ]
  }
 };
