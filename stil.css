@@ -105,6 +105,12 @@ a,button{color:inherit;font:inherit}
 .falt.s-scoreforge h2{font-size:clamp(50px,6.2vw,112px);letter-spacing:-.045em}
 .falt.s-scoreforge .ram{width:66%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
 .falt.s-scoreforge .ram img{object-position:50% 100%}
+/* Rymd: kvällsljuset från sidans bakgrundsbild */
+.s-rymd{--bg:#ffcfae;--yta:#fffaf5;--fg:#171a3d;--svag:#4d5174;--linje:#e3a789;--knapp:#3d4fd0;--knapptext:#fff;--rub:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--runt:12px}
+.falt.s-rymd h2{font-weight:600;font-size:clamp(64px,8.4vw,150px);letter-spacing:-.045em}
+.falt.s-rymd .ram{width:62%}
+.falt.s-rymd .ram img{object-position:0 50%}
+.falt.s-rymd .text{width:min(32%,480px)}
 
 /* Spelens sidor */
 .topp{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--kant)}
@@ -188,12 +194,12 @@ noscript p{padding:20px}
 @media(max-width:900px){
   body{font-size:18px}
   .falt,.oppning{min-height:0;grid-template-rows:none}
-  .falt .ram,.oppning .ram,:is(.falt.s-frost,.s-frost .oppning,.falt.s-dose,.s-dose .oppning,.falt.s-frostline,.s-frostline .oppning,.falt.s-scoreforge) .ram{position:relative;width:100%;aspect-ratio:4/3;clip-path:none;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+  .falt .ram,.oppning .ram,:is(.falt.s-frost,.s-frost .oppning,.falt.s-dose,.s-dose .oppning,.falt.s-frostline,.s-frostline .oppning,.falt.s-scoreforge,.falt.s-rymd) .ram{position:relative;width:100%;aspect-ratio:4/3;clip-path:none;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
   :is(.falt.s-frostline,.s-frostline .oppning) .ram{-webkit-mask:none;mask:none;clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}
   :is(.falt.s-dose,.s-dose .oppning) .ram{-webkit-mask:none;mask:none;clip-path:ellipse(120% 100% at 50% 0)}
   .falt.s-frostline::before,.s-frostline .oppning::before,.falt.s-frostline::after,.s-frostline .oppning::after{display:none}
   .oppning .topp{order:-1;padding-block:10px}
-  .falt .text,.oppning .text,:is(.falt.s-dose,.s-dose .oppning,.falt.s-frostline,.s-frostline .oppning) .text{width:100%;padding:20px var(--kant) 48px;box-sizing:border-box}
+  .falt .text,.oppning .text,:is(.falt.s-rymd,.falt.s-dose,.s-dose .oppning,.falt.s-frostline,.s-frostline .oppning) .text{width:100%;padding:20px var(--kant) 48px;box-sizing:border-box}
   .falt .knapp,#start,#start .knapp{width:100%}
   .start h1{padding-right:0;margin-top:58px}
   .kommer .text{grid-template-columns:minmax(0,1fr)}

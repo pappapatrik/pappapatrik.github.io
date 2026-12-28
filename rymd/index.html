@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Den här sidan är byggd för hand, bara för Rymd. Zip-filerna är kopior av paketen i Dokument/RENSA. Bilderna är tagna mot en påhittad dator. -->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rymd – Pappa Patrik &amp; Walter Spelar</title>
+<meta name="description" content="Städar och sorterar datorn och förklarar varför. Gratis för Windows och Mac.">
+<meta property="og:title" content="Rymd – Pappa Patrik &amp; Walter Spelar">
+<meta property="og:description" content="Städar och sorterar datorn och förklarar varför. Gratis för Windows och Mac.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pappapatrik.github.io/rymd/">
+<meta property="og:image" content="https://pappapatrik.github.io/bild/rymd/dela.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c2466">
+<link rel="icon" href="../bild/rymd/ikon.png">
+<link rel="stylesheet" href="rymd.css">
+</head>
+<body>
+<header id="start">
+  <svg id="utsikt" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x2="0" y2="1"><stop stop-color="#1c2466"/><stop offset=".5" stop-color="#5563cf"/><stop offset=".78" stop-color="#f2a692"/><stop offset="1" stop-color="#ffd9b0"/></linearGradient>
+      <linearGradient id="g2" x2=".8" y2="1"><stop stop-color="#e9e3ff"/><stop offset=".5" stop-color="#a99cf5"/><stop offset="1" stop-color="#5b4fc4"/></linearGradient>
+      <linearGradient id="g3" x2="0" y2="1"><stop stop-color="#f6b7a0"/><stop offset="1" stop-color="#6f78d6"/></linearGradient>
+      <clipPath id="k1"><circle cx="1090" cy="330" r="172"/></clipPath>
+      <path id="ring" d="M772 330a318 62 0 1 0 636 0a318 62 0 1 0 -636 0M818 330a272 45 0 1 1 544 0a272 45 0 1 1 -544 0" fill-rule="evenodd"/>
+      <clipPath id="k2"><path d="M700 330h800v200h-800z"/></clipPath>
+    </defs>
+    <path fill="url(#g1)" d="M0 0h1600v900H0z"/>
+    <g id="stjarnor" fill="#fff"></g>
+    <g transform="rotate(-17 1090 330)">
+      <use href="#ring" fill="#ffd0ae" opacity=".75"/>
+      <circle cx="1090" cy="330" r="172" fill="url(#g2)"/>
+      <g clip-path="url(#k1)"><path d="M900 262q190 46 380-8v36q-190 50-380 6z" fill="#fff" opacity=".22"/><path d="M900 392q190 50 380 0v44q-190 46-380-2z" fill="#4338a8" opacity=".25"/><path d="M1290 140v400h-260q200-60 190-260-6-90-60-140z" fill="#2c2384" opacity=".3"/></g>
+      <use href="#ring" fill="#ffe3c6" clip-path="url(#k2)"/>
+    </g>
+    <path fill="#8d86d8" d="M0 640l170-92 120 58 190-128 180 132 150-60 210 96 190-116 170 88 220-70v352H0z"/>
+    <path fill="#b9a5e2" d="M480 478l180 132-70-14-54-60-40 38-52 6-86 14z"/><path fill="#b9a5e2" d="M1210 530l170 88-96-18-40-30-36 24-60 0z"/>
+    <path fill="url(#g3)" d="M0 716h1600v110H0z"/>
+    <path fill="#fff" opacity=".35" d="M960 738h260v5H960zM1010 764h170v5h-170zM1050 790h90v4h-90z"/>
+    <path fill="#3a3f9c" d="M0 690q210-52 430 22t410 34q-200 60-420 70T0 800zM1600 676q-190-10-300 50t-250 62q270 60 550 20z"/>
+    <path fill="#1d2160" d="M0 780q300-50 640 34t960-10v96H0z"/>
+    <g fill="#1d2160"><path d="M1392 800l34-120 34 120zM1440 806l46-168 46 168zM1504 800l38-136 38 136zM1560 800l34-110 34 110zM40 800l40-140 40 140zM96 806l30-104 30 104z"/></g>
+    <g><path fill="#141743" d="M1268 806v-44l44-30 44 30v44z"/><path fill="#ffcf7a" d="M1300 770h24v22h-24z"/></g>
+  </svg>
+  <div class="topp"><a id="hem" href="../"></a><button id="sprak" type="button"></button></div>
+  <div class="fonster">
+    <img src="../bild/rymd/ikon.png" alt="" width="64" height="64">
+    <h1>Rymd</h1>
+    <p id="ingress"></p>
+    <div class="rad"><button id="stada" class="knapp" type="button"></button><a class="knapp tyst" href="#ladda"></a></div>
+    <p id="lage" aria-live="polite"></p>
+  </div>
+  <div id="bord" aria-hidden="true"><div id="filer"></div><div id="mappar"></div></div>
+</header>
+<main>
+  <section id="slang">
+    <div class="text"><h2></h2><p></p></div>
+    <div id="fall"><div id="fil"></div><div id="val"></div><div id="domen" aria-live="polite"></div></div>
+  </section>
+  <section id="plan">
+    <div class="text"><h2></h2><p></p></div>
+    <figure><img src="../bild/rymd/plan.webp" alt="" width="1820" height="1176" loading="lazy"></figure>
+  </section>
+  <section id="trygg"><h2></h2><div></div></section>
+  <section id="skillnad"><div></div></section>
+  <section id="ladda">
+    <h2></h2><div id="paket"></div>
+    <div id="behov"><h3></h3><ul></ul></div>
+  </section>
+  <section id="tankar"><h2></h2><div class="lista"></div></section>
+  <section id="ai"><h2></h2><p class="vem"></p><div class="lista"></div></section>
+  <section id="dagbok"><h2></h2><div class="lista"></div><button id="aldre" class="knapp tyst" type="button"></button></section>
+  <section id="galleri"><h2></h2><p></p><div></div></section>
+  <section id="fler"><h2></h2><nav></nav></section>
+</main>
+<footer id="slut"></footer>
+<noscript><p>Sidan behöver JavaScript. Ladda ner Rymd för <a href="Rymd-PC.zip">Windows</a> eller <a href="Rymd-Mac.zip">Mac</a>.</p></noscript>
+<script src="../innehall.js"></script>
+<script src="../texter.js"></script>
+<script src="rymd.js"></script>
+</body>
+</html>

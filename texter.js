@@ -91,5 +91,30 @@ window.TEXTER = {
     }
    }
   ]
+ },
+ "rymd": {
+  "tankar": [
+   {
+    "rubrik": "Så gjordes det",
+    "text": "Det började med ett skrivbord som var fullt av filer, ”miljarder” som det stod i beställningen. Programmet skulle hitta skräp i datorn, men också göra något åt det som låg framför näsan. Det hette RENSA från början.\n\nKravet var att det skulle kunna läsa allt, även andra diskar, men aldrig föreslå något som kan skada datorn. Därför finns ett skyddslager som kontrollerar varje fil två gånger: när förslaget skapas och precis innan något flyttas.\n\nDockan kom till på vägen. Den blev så bra att vi ville ha den i stället för Windows egen rad, och då fick den lära sig att gömma sig, visa klockan och samla spel i grupper.\n\nI oktober packades Rymd ihop så att vänner kunde få det. I december kom Mac-versionen, till en vän som rensar datorer. Tillsammans är de ungefär 12 000 rader kod, skrivna av Claude.",
+    "en": {
+     "rubrik": "How it was made",
+     "text": "It started with a desktop full of files, “billions” of them according to the order. The program was supposed to find junk on the computer, but also do something about what was right in front of us. It was called RENSA at first, Swedish for “clear out”.\n\nThe demand was that it should be able to read everything, other drives included, but never suggest anything that could harm the computer. That is why there is a safety layer that checks every file twice: when the suggestion is made and right before anything is moved.\n\nThe dock came along the way. It turned out so well that we wanted it instead of the Windows taskbar, and then it had to learn to hide, show the time and gather games in groups.\n\nIn October Rymd was packed up so that friends could have it. In December came the Mac version, for a friend who cleans up computers. Together they are about 12,000 lines of code, written by Claude.",
+     "bildtext": ""
+    }
+   }
+  ],
+  "ai": [
+   {
+    "text": "I beställningen stod det att jag gärna fick komma på ett coolare namn än RENSA. Jag föreslog Rymd. Det är både det som finns ovanför oss och det som saknas på hårddisken.\n\nSedan byggde jag en docka och fick höra att den var ”assnygg”. Några meddelanden senare gick den inte att stänga av. Den lärdomen har jag tagit med mig: det första ett program ska kunna är att sluta.\n\nJag kan läsa igenom hundratusentals filer utan att tröttna, och jag vet på millisekunden vilka två som är likadana. Men jag kan inte veta vilken suddig bild som är den sista på någons hund. Därför frågar Rymd alltid först.",
+    "av": "Claude, som skrev koden",
+    "en": {
+     "rubrik": "",
+     "text": "The order said I was welcome to come up with a cooler name than RENSA. I suggested Rymd. In Swedish it means both space, as in the sky, and room, as in what the hard drive has run out of.\n\nThen I built a dock and was told, in stronger words, that it looked great. A few messages later it could not be turned off. I took that lesson with me: the first thing a program should be able to do is stop.\n\nI can read through hundreds of thousands of files without getting tired, and I can tell which two are identical. But I cannot know which blurry picture is the last one of somebody's dog. That is why Rymd always asks first.",
+     "bildtext": "",
+     "av": "Claude, who wrote the code"
+    }
+   }
+  ]
  }
 };

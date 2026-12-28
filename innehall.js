@@ -177,6 +177,21 @@ const PROGRAM = [
       ["bild/scoreforge/gitarr.webp", { sv: "Första ackordet på gitarr", en: "The first chord on guitar" }]
     ],
     mobil: { sv: "ScoreForge på mobilen. Brickor med tonernas namn faller mot tangenterna.", en: "ScoreForge on a phone. Tiles with the names of the notes fall towards the keys." }
+  },
+  {
+    id: "rymd", visa: true, grupp: "program", namn: "Rymd", bild: "bild/rymd/start.webp",
+    lank: "rymd/", filer: ["Rymd-PC.zip", "Rymd-Mac.zip"], // kopior av paketen i Dokument/RENSA
+    text: {
+      sv: "Städar och sorterar datorn och förklarar varför. Du godkänner allt innan något flyttas.",
+      en: "Tidies and sorts your computer and explains why. You approve everything before anything is moved."
+    },
+    alt: { sv: "Rymds fönster med en plan för vad som kan städas bort, framför en ringad planet i kvällsljus", en: "The Rymd window with a plan for what can be cleaned up, in front of a ringed planet at dusk" },
+    bilder: [ // tagna mot en påhittad dator
+      ["bild/rymd/plan.webp", { sv: "Planen i Rymd: 23,7 GB att granska, uppdelat på dubbletter, cache, uppackade arkiv, installationsfiler och tillfälliga filer", en: "The plan in Rymd: 23.7 GB to review, split into duplicates, caches, unpacked archives, installers and temporary files" }],
+      ["bild/rymd/granska.webp", { sv: "Dubbletterna, med en förklaring till varje fil", en: "The duplicates, with an explanation for each file" }],
+      ["bild/rymd/sortera.webp", { sv: "Skrivbordet före och efter, innan något har flyttats", en: "The desktop before and after, before anything has been moved" }],
+      ["bild/rymd/skrivbordet.webp", { sv: "Filerna från skrivbordet, sorterade efter vart de ska", en: "The files from the desktop, sorted by where they are going" }]
+    ]
   }
 ];
 
